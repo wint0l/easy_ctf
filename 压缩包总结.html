@@ -1,0 +1,712 @@
+<!doctype html>
+<html>
+<head>
+<meta charset='UTF-8'><meta name='viewport' content='width=device-width initial-scale=1'>
+
+<link href='https://fonts.googleapis.com/css?family=Open+Sans:400italic,700italic,700,400&subset=latin,latin-ext' rel='stylesheet' type='text/css' /><style type='text/css'>html {overflow-x: initial !important;}:root { --bg-color: #ffffff; --text-color: #333333; --select-text-bg-color: #B5D6FC; --select-text-font-color: auto; --monospace: "Lucida Console",Consolas,"Courier",monospace; --title-bar-height: 20px; }
+.mac-os-11 { --title-bar-height: 28px; }
+html { font-size: 14px; background-color: var(--bg-color); color: var(--text-color); font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, h5 { white-space: pre-wrap; }
+body { margin: 0px; padding: 0px; height: auto; inset: 0px; font-size: 1rem; line-height: 1.42857; overflow-x: hidden; background: inherit; }
+iframe { margin: auto; }
+a.url { word-break: break-all; }
+a:active, a:hover { outline: 0px; }
+.in-text-selection, ::selection { text-shadow: none; background: var(--select-text-bg-color); color: var(--select-text-font-color); }
+#write { margin: 0px auto; height: auto; width: inherit; word-break: normal; overflow-wrap: break-word; position: relative; white-space: normal; overflow-x: visible; padding-top: 36px; }
+#write.first-line-indent p { text-indent: 2em; }
+#write.first-line-indent li p, #write.first-line-indent p * { text-indent: 0px; }
+#write.first-line-indent li { margin-left: 2em; }
+.for-image #write { padding-left: 8px; padding-right: 8px; }
+body.typora-export { padding-left: 30px; padding-right: 30px; }
+.typora-export .footnote-line, .typora-export li, .typora-export p { white-space: pre-wrap; }
+.typora-export .task-list-item input { pointer-events: none; }
+@media screen and (max-width: 500px) {
+  body.typora-export { padding-left: 0px; padding-right: 0px; }
+  #write { padding-left: 20px; padding-right: 20px; }
+}
+#write li > figure:last-child { margin-bottom: 0.5rem; }
+#write ol, #write ul { position: relative; }
+img { max-width: 100%; vertical-align: middle; image-orientation: from-image; }
+button, input, select, textarea { color: inherit; font: inherit; }
+input[type="checkbox"], input[type="radio"] { line-height: normal; padding: 0px; }
+*, ::after, ::before { box-sizing: border-box; }
+#write h1, #write h2, #write h3, #write h4, #write h5, #write h6, #write p, #write pre { width: inherit; }
+#write h1, #write h2, #write h3, #write h4, #write h5, #write h6, #write p { position: relative; }
+p { line-height: inherit; }
+h1, h2, h3, h4, h5, h6 { break-after: avoid-page; break-inside: avoid; orphans: 4; }
+p { orphans: 4; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.8rem; }
+h3 { font-size: 1.6rem; }
+h4 { font-size: 1.4rem; }
+h5 { font-size: 1.2rem; }
+h6 { font-size: 1rem; }
+.md-math-block, .md-rawblock, h1, h2, h3, h4, h5, h6, p { margin-top: 1rem; margin-bottom: 1rem; }
+.hidden { display: none; }
+.md-blockmeta { color: rgb(204, 204, 204); font-weight: 700; font-style: italic; }
+a { cursor: pointer; }
+sup.md-footnote { padding: 2px 4px; background-color: rgba(238, 238, 238, 0.7); color: rgb(85, 85, 85); border-radius: 4px; cursor: pointer; }
+sup.md-footnote a, sup.md-footnote a:hover { color: inherit; text-transform: inherit; text-decoration: inherit; }
+#write input[type="checkbox"] { cursor: pointer; width: inherit; height: inherit; }
+figure { overflow-x: auto; margin: 1.2em 0px; max-width: calc(100% + 16px); padding: 0px; }
+figure > table { margin: 0px; }
+thead, tr { break-inside: avoid; break-after: auto; }
+thead { display: table-header-group; }
+table { border-collapse: collapse; border-spacing: 0px; width: 100%; overflow: auto; break-inside: auto; text-align: left; }
+table.md-table td { min-width: 32px; }
+.CodeMirror-gutters { border-right: 0px; background-color: inherit; }
+.CodeMirror-linenumber { user-select: none; }
+.CodeMirror { text-align: left; }
+.CodeMirror-placeholder { opacity: 0.3; }
+.CodeMirror pre { padding: 0px 4px; }
+.CodeMirror-lines { padding: 0px; }
+div.hr:focus { cursor: none; }
+#write pre { white-space: pre-wrap; }
+#write.fences-no-line-wrapping pre { white-space: pre; }
+#write pre.ty-contain-cm { white-space: normal; }
+.CodeMirror-gutters { margin-right: 4px; }
+.md-fences { font-size: 0.9rem; display: block; break-inside: avoid; text-align: left; overflow: visible; white-space: pre; background: inherit; position: relative !important; }
+.md-fences-adv-panel { width: 100%; margin-top: 10px; text-align: center; padding-top: 0px; padding-bottom: 8px; overflow-x: auto; }
+#write .md-fences.mock-cm { white-space: pre-wrap; }
+.md-fences.md-fences-with-lineno { padding-left: 0px; }
+#write.fences-no-line-wrapping .md-fences.mock-cm { white-space: pre; overflow-x: auto; }
+.md-fences.mock-cm.md-fences-with-lineno { padding-left: 8px; }
+.CodeMirror-line, twitterwidget { break-inside: avoid; }
+svg { break-inside: avoid; }
+.footnotes { opacity: 0.8; font-size: 0.9rem; margin-top: 1em; margin-bottom: 1em; }
+.footnotes + .footnotes { margin-top: 0px; }
+.md-reset { margin: 0px; padding: 0px; border: 0px; outline: 0px; vertical-align: top; background: 0px 0px; text-decoration: none; text-shadow: none; float: none; position: static; width: auto; height: auto; white-space: nowrap; cursor: inherit; -webkit-tap-highlight-color: transparent; line-height: normal; font-weight: 400; text-align: left; box-sizing: content-box; direction: ltr; }
+li div { padding-top: 0px; }
+blockquote { margin: 1rem 0px; }
+li .mathjax-block, li p { margin: 0.5rem 0px; }
+li blockquote { margin: 1rem 0px; }
+li { margin: 0px; position: relative; }
+blockquote > :last-child { margin-bottom: 0px; }
+blockquote > :first-child, li > :first-child { margin-top: 0px; }
+.footnotes-area { color: rgb(136, 136, 136); margin-top: 0.714rem; padding-bottom: 0.143rem; white-space: normal; }
+#write .footnote-line { white-space: pre-wrap; }
+@media print {
+  body, html { border: 1px solid transparent; height: 99%; break-after: avoid; break-before: avoid; font-variant-ligatures: no-common-ligatures; }
+  #write { margin-top: 0px; border-color: transparent !important; padding-top: 0px !important; padding-bottom: 0px !important; }
+  .typora-export * { -webkit-print-color-adjust: exact; }
+  .typora-export #write { break-after: avoid; }
+  .typora-export #write::after { height: 0px; }
+  .is-mac table { break-inside: avoid; }
+  #write > p:nth-child(1) { margin-top: 0px; }
+  .typora-export-show-outline .typora-export-sidebar { display: none; }
+  figure { overflow-x: visible; }
+}
+.footnote-line { margin-top: 0.714em; font-size: 0.7em; }
+a img, img a { cursor: pointer; }
+pre.md-meta-block { font-size: 0.8rem; min-height: 0.8rem; white-space: pre-wrap; background: rgb(204, 204, 204); display: block; overflow-x: hidden; }
+p > .md-image:only-child:not(.md-img-error) img, p > img:only-child { display: block; margin: auto; }
+#write.first-line-indent p > .md-image:only-child:not(.md-img-error) img { left: -2em; position: relative; }
+p > .md-image:only-child { display: inline-block; width: 100%; }
+#write .MathJax_Display { margin: 0.8em 0px 0px; }
+.md-math-block { width: 100%; }
+.md-math-block:not(:empty)::after { display: none; }
+.MathJax_ref { fill: currentcolor; }
+[contenteditable="true"]:active, [contenteditable="true"]:focus, [contenteditable="false"]:active, [contenteditable="false"]:focus { outline: 0px; box-shadow: none; }
+.md-task-list-item { position: relative; list-style-type: none; }
+.task-list-item.md-task-list-item { padding-left: 0px; }
+.md-task-list-item > input { position: absolute; top: 0px; left: 0px; margin-left: -1.2em; margin-top: calc(1em - 10px); border: none; }
+.math { font-size: 1rem; }
+.md-toc { min-height: 3.58rem; position: relative; font-size: 0.9rem; border-radius: 10px; }
+.md-toc-content { position: relative; margin-left: 0px; }
+.md-toc-content::after, .md-toc::after { display: none; }
+.md-toc-item { display: block; color: rgb(65, 131, 196); }
+.md-toc-item a { text-decoration: none; }
+.md-toc-inner:hover { text-decoration: underline; }
+.md-toc-inner { display: inline-block; cursor: pointer; }
+.md-toc-h1 .md-toc-inner { margin-left: 0px; font-weight: 700; }
+.md-toc-h2 .md-toc-inner { margin-left: 2em; }
+.md-toc-h3 .md-toc-inner { margin-left: 4em; }
+.md-toc-h4 .md-toc-inner { margin-left: 6em; }
+.md-toc-h5 .md-toc-inner { margin-left: 8em; }
+.md-toc-h6 .md-toc-inner { margin-left: 10em; }
+@media screen and (max-width: 48em) {
+  .md-toc-h3 .md-toc-inner { margin-left: 3.5em; }
+  .md-toc-h4 .md-toc-inner { margin-left: 5em; }
+  .md-toc-h5 .md-toc-inner { margin-left: 6.5em; }
+  .md-toc-h6 .md-toc-inner { margin-left: 8em; }
+}
+a.md-toc-inner { font-size: inherit; font-style: inherit; font-weight: inherit; line-height: inherit; }
+.footnote-line a:not(.reversefootnote) { color: inherit; }
+.reversefootnote { font-family: ui-monospace, sans-serif; }
+.md-attr { display: none; }
+.md-fn-count::after { content: "."; }
+code, pre, samp, tt { font-family: var(--monospace); }
+kbd { margin: 0px 0.1em; padding: 0.1em 0.6em; font-size: 0.8em; color: rgb(36, 39, 41); background: rgb(255, 255, 255); border: 1px solid rgb(173, 179, 185); border-radius: 3px; box-shadow: rgba(12, 13, 14, 0.2) 0px 1px 0px, rgb(255, 255, 255) 0px 0px 0px 2px inset; white-space: nowrap; vertical-align: middle; }
+.md-comment { color: rgb(162, 127, 3); opacity: 0.6; font-family: var(--monospace); }
+code { text-align: left; vertical-align: initial; }
+a.md-print-anchor { white-space: pre !important; border-width: initial !important; border-style: none !important; border-color: initial !important; display: inline-block !important; position: absolute !important; width: 1px !important; right: 0px !important; outline: 0px !important; background: 0px 0px !important; text-decoration: initial !important; text-shadow: initial !important; }
+.os-windows.monocolor-emoji .md-emoji { font-family: "Segoe UI Symbol", sans-serif; }
+.md-diagram-panel > svg { max-width: 100%; }
+[lang="flow"] svg, [lang="mermaid"] svg { max-width: 100%; height: auto; }
+[lang="mermaid"] .node text { font-size: 1rem; }
+table tr th { border-bottom: 0px; }
+video { max-width: 100%; display: block; margin: 0px auto; }
+iframe { max-width: 100%; width: 100%; border: none; }
+.highlight td, .highlight tr { border: 0px; }
+mark { background: rgb(255, 255, 0); color: rgb(0, 0, 0); }
+.md-html-inline .md-plain, .md-html-inline strong, mark .md-inline-math, mark strong { color: inherit; }
+.md-expand mark .md-meta { opacity: 0.3 !important; }
+mark .md-meta { color: rgb(0, 0, 0); }
+@media print {
+  .typora-export h1, .typora-export h2, .typora-export h3, .typora-export h4, .typora-export h5, .typora-export h6 { break-inside: avoid; }
+}
+.md-diagram-panel .messageText { stroke: none !important; }
+.md-diagram-panel .start-state { fill: var(--node-fill); }
+.md-diagram-panel .edgeLabel rect { opacity: 1 !important; }
+.md-fences.md-fences-math { font-size: 1em; }
+.md-fences-advanced:not(.md-focus) { padding: 0px; white-space: nowrap; border: 0px; }
+.md-fences-advanced:not(.md-focus) { background: inherit; }
+.typora-export-show-outline .typora-export-content { max-width: 1440px; margin: auto; display: flex; flex-direction: row; }
+.typora-export-sidebar { width: 300px; font-size: 0.8rem; margin-top: 80px; margin-right: 18px; }
+.typora-export-show-outline #write { --webkit-flex: 2; flex: 2 1 0%; }
+.typora-export-sidebar .outline-content { position: fixed; top: 0px; max-height: 100%; overflow: hidden auto; padding-bottom: 30px; padding-top: 60px; width: 300px; }
+@media screen and (max-width: 1024px) {
+  .typora-export-sidebar, .typora-export-sidebar .outline-content { width: 240px; }
+}
+@media screen and (max-width: 800px) {
+  .typora-export-sidebar { display: none; }
+}
+.outline-content li, .outline-content ul { margin-left: 0px; margin-right: 0px; padding-left: 0px; padding-right: 0px; list-style: none; overflow-wrap: anywhere; }
+.outline-content ul { margin-top: 0px; margin-bottom: 0px; }
+.outline-content strong { font-weight: 400; }
+.outline-expander { width: 1rem; height: 1.42857rem; position: relative; display: table-cell; vertical-align: middle; cursor: pointer; padding-left: 4px; }
+.outline-expander::before { content: ""; position: relative; font-family: Ionicons; display: inline-block; font-size: 8px; vertical-align: middle; }
+.outline-item { padding-top: 3px; padding-bottom: 3px; cursor: pointer; }
+.outline-expander:hover::before { content: ""; }
+.outline-h1 > .outline-item { padding-left: 0px; }
+.outline-h2 > .outline-item { padding-left: 1em; }
+.outline-h3 > .outline-item { padding-left: 2em; }
+.outline-h4 > .outline-item { padding-left: 3em; }
+.outline-h5 > .outline-item { padding-left: 4em; }
+.outline-h6 > .outline-item { padding-left: 5em; }
+.outline-label { cursor: pointer; display: table-cell; vertical-align: middle; text-decoration: none; color: inherit; }
+.outline-label:hover { text-decoration: underline; }
+.outline-item:hover { border-color: rgb(245, 245, 245); background-color: var(--item-hover-bg-color); }
+.outline-item:hover { margin-left: -28px; margin-right: -28px; border-left: 28px solid transparent; border-right: 28px solid transparent; }
+.outline-item-single .outline-expander::before, .outline-item-single .outline-expander:hover::before { display: none; }
+.outline-item-open > .outline-item > .outline-expander::before { content: ""; }
+.outline-children { display: none; }
+.info-panel-tab-wrapper { display: none; }
+.outline-item-open > .outline-children { display: block; }
+.typora-export .outline-item { padding-top: 1px; padding-bottom: 1px; }
+.typora-export .outline-item:hover { margin-right: -8px; border-right: 8px solid transparent; }
+.typora-export .outline-expander::before { content: "+"; font-family: inherit; top: -1px; }
+.typora-export .outline-expander:hover::before, .typora-export .outline-item-open > .outline-item > .outline-expander::before { content: "−"; }
+.typora-export-collapse-outline .outline-children { display: none; }
+.typora-export-collapse-outline .outline-item-open > .outline-children, .typora-export-no-collapse-outline .outline-children { display: block; }
+.typora-export-no-collapse-outline .outline-expander::before { content: "" !important; }
+.typora-export-show-outline .outline-item-active > .outline-item .outline-label { font-weight: 700; }
+.md-inline-math-container mjx-container { zoom: 0.95; }
+mjx-container { break-inside: avoid; }
+.md-alert.md-alert-note { border-left-color: rgb(9, 105, 218); }
+.md-alert.md-alert-important { border-left-color: rgb(130, 80, 223); }
+.md-alert.md-alert-warning { border-left-color: rgb(154, 103, 0); }
+.md-alert.md-alert-tip { border-left-color: rgb(31, 136, 61); }
+.md-alert.md-alert-caution { border-left-color: rgb(207, 34, 46); }
+.md-alert { padding: 0px 1em; margin-bottom: 16px; color: inherit; border-left: 0.25em solid rgb(0, 0, 0); }
+.md-alert-text-note { color: rgb(9, 105, 218); }
+.md-alert-text-important { color: rgb(130, 80, 223); }
+.md-alert-text-warning { color: rgb(154, 103, 0); }
+.md-alert-text-tip { color: rgb(31, 136, 61); }
+.md-alert-text-caution { color: rgb(207, 34, 46); }
+.md-alert-text { font-size: 0.9rem; font-weight: 700; }
+.md-alert-text svg { fill: currentcolor; position: relative; top: 0.125em; margin-right: 1ch; overflow: visible; }
+.md-alert-text-container::after { content: attr(data-text); text-transform: capitalize; pointer-events: none; margin-right: 1ch; }
+
+
+.CodeMirror { height: auto; }
+.CodeMirror.cm-s-inner { background: inherit; }
+.CodeMirror-scroll { overflow: auto hidden; z-index: 3; }
+.CodeMirror-gutter-filler, .CodeMirror-scrollbar-filler { background-color: rgb(255, 255, 255); }
+.CodeMirror-gutters { border-right: 1px solid rgb(221, 221, 221); background: inherit; white-space: nowrap; }
+.CodeMirror-linenumber { padding: 0px 3px 0px 5px; text-align: right; color: rgb(153, 153, 153); }
+.cm-s-inner .cm-keyword { color: rgb(119, 0, 136); }
+.cm-s-inner .cm-atom, .cm-s-inner.cm-atom { color: rgb(34, 17, 153); }
+.cm-s-inner .cm-number { color: rgb(17, 102, 68); }
+.cm-s-inner .cm-def { color: rgb(0, 0, 255); }
+.cm-s-inner .cm-variable { color: rgb(0, 0, 0); }
+.cm-s-inner .cm-variable-2 { color: rgb(0, 85, 170); }
+.cm-s-inner .cm-variable-3 { color: rgb(0, 136, 85); }
+.cm-s-inner .cm-string { color: rgb(170, 17, 17); }
+.cm-s-inner .cm-property { color: rgb(0, 0, 0); }
+.cm-s-inner .cm-operator { color: rgb(152, 26, 26); }
+.cm-s-inner .cm-comment, .cm-s-inner.cm-comment { color: rgb(170, 85, 0); }
+.cm-s-inner .cm-string-2 { color: rgb(255, 85, 0); }
+.cm-s-inner .cm-meta { color: rgb(85, 85, 85); }
+.cm-s-inner .cm-qualifier { color: rgb(85, 85, 85); }
+.cm-s-inner .cm-builtin { color: rgb(51, 0, 170); }
+.cm-s-inner .cm-bracket { color: rgb(153, 153, 119); }
+.cm-s-inner .cm-tag { color: rgb(17, 119, 0); }
+.cm-s-inner .cm-attribute { color: rgb(0, 0, 204); }
+.cm-s-inner .cm-header, .cm-s-inner.cm-header { color: rgb(0, 0, 255); }
+.cm-s-inner .cm-quote, .cm-s-inner.cm-quote { color: rgb(0, 153, 0); }
+.cm-s-inner .cm-hr, .cm-s-inner.cm-hr { color: rgb(153, 153, 153); }
+.cm-s-inner .cm-link, .cm-s-inner.cm-link { color: rgb(0, 0, 204); }
+.cm-negative { color: rgb(221, 68, 68); }
+.cm-positive { color: rgb(34, 153, 34); }
+.cm-header, .cm-strong { font-weight: 700; }
+.cm-del { text-decoration: line-through; }
+.cm-em { font-style: italic; }
+.cm-link { text-decoration: underline; }
+.cm-error { color: red; }
+.cm-invalidchar { color: red; }
+.cm-constant { color: rgb(38, 139, 210); }
+.cm-defined { color: rgb(181, 137, 0); }
+div.CodeMirror span.CodeMirror-matchingbracket { color: rgb(0, 255, 0); }
+div.CodeMirror span.CodeMirror-nonmatchingbracket { color: rgb(255, 34, 34); }
+.cm-s-inner .CodeMirror-activeline-background { background: inherit; }
+.CodeMirror { position: relative; overflow: hidden; }
+.CodeMirror-scroll { height: 100%; outline: 0px; position: relative; box-sizing: content-box; background: inherit; }
+.CodeMirror-sizer { position: relative; }
+.CodeMirror-gutter-filler, .CodeMirror-hscrollbar, .CodeMirror-scrollbar-filler, .CodeMirror-vscrollbar { position: absolute; z-index: 6; display: none; outline: 0px; }
+.CodeMirror-vscrollbar { right: 0px; top: 0px; overflow: hidden; }
+.CodeMirror-hscrollbar { bottom: 0px; left: 0px; overflow: auto hidden; }
+.CodeMirror-scrollbar-filler { right: 0px; bottom: 0px; }
+.CodeMirror-gutter-filler { left: 0px; bottom: 0px; }
+.CodeMirror-gutters { position: absolute; left: 0px; top: 0px; padding-bottom: 10px; z-index: 3; overflow-y: hidden; }
+.CodeMirror-gutter { white-space: normal; height: 100%; box-sizing: content-box; padding-bottom: 30px; margin-bottom: -32px; display: inline-block; }
+.CodeMirror-gutter-wrapper { position: absolute; z-index: 4; background: 0px 0px !important; border: none !important; }
+.CodeMirror-gutter-background { position: absolute; top: 0px; bottom: 0px; z-index: 4; }
+.CodeMirror-gutter-elt { position: absolute; cursor: default; z-index: 4; }
+.CodeMirror-lines { cursor: text; }
+.CodeMirror pre { border-radius: 0px; border-width: 0px; background: 0px 0px; font-family: inherit; font-size: inherit; margin: 0px; white-space: pre; overflow-wrap: normal; color: inherit; z-index: 2; position: relative; overflow: visible; }
+.CodeMirror-wrap pre { overflow-wrap: break-word; white-space: pre-wrap; word-break: normal; }
+.CodeMirror-code pre { border-right: 30px solid transparent; width: fit-content; }
+.CodeMirror-wrap .CodeMirror-code pre { border-right: none; width: auto; }
+.CodeMirror-linebackground { position: absolute; inset: 0px; z-index: 0; }
+.CodeMirror-linewidget { position: relative; z-index: 2; overflow: auto; }
+.CodeMirror-wrap .CodeMirror-scroll { overflow-x: hidden; }
+.CodeMirror-measure { position: absolute; width: 100%; height: 0px; overflow: hidden; visibility: hidden; }
+.CodeMirror-measure pre { position: static; }
+.CodeMirror div.CodeMirror-cursor { position: absolute; visibility: hidden; border-right: none; width: 0px; }
+.CodeMirror div.CodeMirror-cursor { visibility: hidden; }
+.CodeMirror-focused div.CodeMirror-cursor { visibility: inherit; }
+.cm-searching { background: rgba(255, 255, 0, 0.4); }
+span.cm-underlined { text-decoration: underline; }
+span.cm-strikethrough { text-decoration: line-through; }
+.cm-tw-syntaxerror { color: rgb(255, 255, 255); background-color: rgb(153, 0, 0); }
+.cm-tw-deleted { text-decoration: line-through; }
+.cm-tw-header5 { font-weight: 700; }
+.cm-tw-listitem:first-child { padding-left: 10px; }
+.cm-tw-box { border-style: solid; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-color: inherit; border-top-width: 0px !important; }
+.cm-tw-underline { text-decoration: underline; }
+@media print {
+  .CodeMirror div.CodeMirror-cursor { visibility: hidden; }
+}
+
+
+:root {
+    --side-bar-bg-color: #fafafa;
+    --control-text-color: #777;
+}
+
+@include-when-export url(https://fonts.googleapis.com/css?family=Open+Sans:400italic,700italic,700,400&subset=latin,latin-ext);
+
+/* open-sans-regular - latin-ext_latin */
+  /* open-sans-italic - latin-ext_latin */
+    /* open-sans-700 - latin-ext_latin */
+    /* open-sans-700italic - latin-ext_latin */
+  html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    font-family: "Open Sans","Clear Sans", "Helvetica Neue", Helvetica, Arial, 'Segoe UI Emoji', sans-serif;
+    color: rgb(51, 51, 51);
+    line-height: 1.6;
+}
+
+#write {
+    max-width: 860px;
+  	margin: 0 auto;
+  	padding: 30px;
+    padding-bottom: 100px;
+}
+
+@media only screen and (min-width: 1400px) {
+	#write {
+		max-width: 1024px;
+	}
+}
+
+@media only screen and (min-width: 1800px) {
+	#write {
+		max-width: 1200px;
+	}
+}
+
+#write > ul:first-child,
+#write > ol:first-child{
+    margin-top: 30px;
+}
+
+a {
+    color: #4183C4;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    position: relative;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    font-weight: bold;
+    line-height: 1.4;
+    cursor: text;
+}
+h1:hover a.anchor,
+h2:hover a.anchor,
+h3:hover a.anchor,
+h4:hover a.anchor,
+h5:hover a.anchor,
+h6:hover a.anchor {
+    text-decoration: none;
+}
+h1 tt,
+h1 code {
+    font-size: inherit;
+}
+h2 tt,
+h2 code {
+    font-size: inherit;
+}
+h3 tt,
+h3 code {
+    font-size: inherit;
+}
+h4 tt,
+h4 code {
+    font-size: inherit;
+}
+h5 tt,
+h5 code {
+    font-size: inherit;
+}
+h6 tt,
+h6 code {
+    font-size: inherit;
+}
+h1 {
+    font-size: 2.25em;
+    line-height: 1.2;
+    border-bottom: 1px solid #eee;
+}
+h2 {
+    font-size: 1.75em;
+    line-height: 1.225;
+    border-bottom: 1px solid #eee;
+}
+
+/*@media print {
+    .typora-export h1,
+    .typora-export h2 {
+        border-bottom: none;
+        padding-bottom: initial;
+    }
+
+    .typora-export h1::after,
+    .typora-export h2::after {
+        content: "";
+        display: block;
+        height: 100px;
+        margin-top: -96px;
+        border-top: 1px solid #eee;
+    }
+}*/
+
+h3 {
+    font-size: 1.5em;
+    line-height: 1.43;
+}
+h4 {
+    font-size: 1.25em;
+}
+h5 {
+    font-size: 1em;
+}
+h6 {
+   font-size: 1em;
+    color: #777;
+}
+p,
+blockquote,
+ul,
+ol,
+dl,
+table{
+    margin: 0.8em 0;
+}
+li>ol,
+li>ul {
+    margin: 0 0;
+}
+hr {
+    height: 2px;
+    padding: 0;
+    margin: 16px 0;
+    background-color: #e7e7e7;
+    border: 0 none;
+    overflow: hidden;
+    box-sizing: content-box;
+}
+
+li p.first {
+    display: inline-block;
+}
+ul,
+ol {
+    padding-left: 30px;
+}
+ul:first-child,
+ol:first-child {
+    margin-top: 0;
+}
+ul:last-child,
+ol:last-child {
+    margin-bottom: 0;
+}
+blockquote {
+    border-left: 4px solid #dfe2e5;
+    padding: 0 15px;
+    color: #777777;
+}
+blockquote blockquote {
+    padding-right: 0;
+}
+table {
+    padding: 0;
+    word-break: initial;
+}
+table tr {
+    border: 1px solid #dfe2e5;
+    margin: 0;
+    padding: 0;
+}
+table tr:nth-child(2n),
+thead {
+    background-color: #f8f8f8;
+}
+table th {
+    font-weight: bold;
+    border: 1px solid #dfe2e5;
+    border-bottom: 0;
+    margin: 0;
+    padding: 6px 13px;
+}
+table td {
+    border: 1px solid #dfe2e5;
+    margin: 0;
+    padding: 6px 13px;
+}
+table th:first-child,
+table td:first-child {
+    margin-top: 0;
+}
+table th:last-child,
+table td:last-child {
+    margin-bottom: 0;
+}
+
+.CodeMirror-lines {
+    padding-left: 4px;
+}
+
+.code-tooltip {
+    box-shadow: 0 1px 1px 0 rgba(0,28,36,.3);
+    border-top: 1px solid #eef2f2;
+}
+
+.md-fences,
+code,
+tt {
+    border: 1px solid #e7eaed;
+    background-color: #f8f8f8;
+    border-radius: 3px;
+    padding: 0;
+    padding: 2px 4px 0px 4px;
+    font-size: 0.9em;
+}
+
+code {
+    background-color: #f3f4f4;
+    padding: 0 2px 0 2px;
+}
+
+.md-fences {
+    margin-bottom: 15px;
+    margin-top: 15px;
+    padding-top: 8px;
+    padding-bottom: 6px;
+}
+
+
+.md-task-list-item > input {
+  margin-left: -1.3em;
+}
+
+@media print {
+    html {
+        font-size: 13px;
+    }
+    pre {
+        page-break-inside: avoid;
+        word-wrap: break-word;
+    }
+}
+
+.md-fences {
+	background-color: #f8f8f8;
+}
+#write pre.md-meta-block {
+	padding: 1rem;
+    font-size: 85%;
+    line-height: 1.45;
+    background-color: #f7f7f7;
+    border: 0;
+    border-radius: 3px;
+    color: #777777;
+    margin-top: 0 !important;
+}
+
+.mathjax-block>.code-tooltip {
+	bottom: .375rem;
+}
+
+.md-mathjax-midline {
+    background: #fafafa;
+}
+
+#write>h3.md-focus:before{
+	left: -1.5625rem;
+	top: .375rem;
+}
+#write>h4.md-focus:before{
+	left: -1.5625rem;
+	top: .285714286rem;
+}
+#write>h5.md-focus:before{
+	left: -1.5625rem;
+	top: .285714286rem;
+}
+#write>h6.md-focus:before{
+	left: -1.5625rem;
+	top: .285714286rem;
+}
+.md-image>.md-meta {
+    /*border: 1px solid #ddd;*/
+    border-radius: 3px;
+    padding: 2px 0px 0px 4px;
+    font-size: 0.9em;
+    color: inherit;
+}
+
+.md-tag {
+    color: #a7a7a7;
+    opacity: 1;
+}
+
+.md-toc { 
+    margin-top:20px;
+    padding-bottom:20px;
+}
+
+.sidebar-tabs {
+    border-bottom: none;
+}
+
+#typora-quick-open {
+    border: 1px solid #ddd;
+    background-color: #f8f8f8;
+}
+
+#typora-quick-open-item {
+    background-color: #FAFAFA;
+    border-color: #FEFEFE #e5e5e5 #e5e5e5 #eee;
+    border-style: solid;
+    border-width: 1px;
+}
+
+/** focus mode */
+.on-focus-mode blockquote {
+    border-left-color: rgba(85, 85, 85, 0.12);
+}
+
+header, .context-menu, .megamenu-content, footer{
+    font-family: "Segoe UI", "Arial", sans-serif;
+}
+
+.file-node-content:hover .file-node-icon,
+.file-node-content:hover .file-node-open-state{
+    visibility: visible;
+}
+
+.mac-seamless-mode #typora-sidebar {
+    background-color: #fafafa;
+    background-color: var(--side-bar-bg-color);
+}
+
+.mac-os #write{
+    caret-color: AccentColor;
+}
+
+.md-lang {
+    color: #b4654d;
+}
+
+/*.html-for-mac {
+    --item-hover-bg-color: #E6F0FE;
+}*/
+
+#md-notification .btn {
+    border: 0;
+}
+
+.dropdown-menu .divider {
+    border-color: #e5e5e5;
+    opacity: 0.4;
+}
+
+.ty-preferences .window-content {
+    background-color: #fafafa;
+}
+
+.ty-preferences .nav-group-item.active {
+    color: white;
+    background: #999;
+}
+
+.menu-item-container a.menu-style-btn {
+    background-color: #f5f8fa;
+    background-image: linear-gradient( 180deg , hsla(0, 0%, 100%, 0.8), hsla(0, 0%, 100%, 0)); 
+}
+
+
+
+</style><title>压缩包总结</title>
+</head>
+<body class='typora-export os-windows'><div class='typora-export-content'>
+<div id='write'  class=''><h2 id='zip类'><span>ZIP类</span></h2><h3 id='文件结构'><span>文件结构</span></h3><p><code>ZIP</code><span> 文件主要由三部分构成，分别为</span></p><figure class='table-figure'><table><thead><tr><th style='text-align:left;' ><span>压缩源文件数据区</span></th><th style='text-align:left;' ><span>核心目录</span></th><th style='text-align:left;' ><span>目录结束</span></th></tr></thead><tbody><tr><td style='text-align:left;' ><span>local file header + file data + data descriptor</span></td><td style='text-align:left;' ><span>central directory</span></td><td style='text-align:left;' ><span>end of central directory record</span></td></tr></tbody></table></figure><ul><li><p><span>压缩源文件数据区中每一个压缩的源文件或目录都是一条记录，其中</span></p><ul><li><p><code>local file header</code><span> ：文件头用于标识该文件的开始，记录了该压缩文件的信息，这里的文件头标识由固定值 </span><code>50 4B 03 04</code><span> 开头，也是 </span><code>ZIP</code><span> 的文件头的重要标志</span></p></li><li><p><code>file data</code><span> ：文件数据记录了相应压缩文件的数据</span></p></li><li><p><code>data descriptor</code><span> ：数据描述符用于标识该文件压缩结束，该结构只有在相应的 </span><code>local file header</code><span> 中通用标记字段的第 </span><code>3 bit</code><span> 设为 </span><code>1</code><span> 时才会出现，紧接在压缩文件源数据后</span></p></li></ul></li><li><p><code>Central directory</code><span> 核心目录</span></p><ul><li><p><span>记录了压缩文件的目录信息，在这个数据区中每一条纪录对应在压缩源文件数据区中的一条数据。</span></p><figure class='table-figure'><table><thead><tr><th style='text-align:left;' ><span>Offset</span></th><th style='text-align:left;' ><span>Bytes</span></th><th style='text-align:left;' ><span>Description</span></th><th style='text-align:left;' ><span>译</span></th></tr></thead><tbody><tr><td style='text-align:left;' ><span>0</span></td><td style='text-align:left;' ><span>4</span></td><td style='text-align:left;' ><span>Central directory file header signature = 0x02014b50</span></td><td style='text-align:left;' ><span>核心目录文件 header标识 =（0x02014b50）</span></td></tr><tr><td style='text-align:left;' ><span>4</span></td><td style='text-align:left;' ><span>2</span></td><td style='text-align:left;' ><span>Version made by</span></td><td style='text-align:left;' ><span>压缩所用的 pkware 版本</span></td></tr><tr><td style='text-align:left;' ><span>6</span></td><td style='text-align:left;' ><span>2</span></td><td style='text-align:left;' ><span>Version needed to extract (minimum)</span></td><td style='text-align:left;' ><span>解压所需 pkware 的最低版本</span></td></tr><tr><td style='text-align:left;' ><span>8</span></td><td style='text-align:left;' ><span>2</span></td><td style='text-align:left;' ><span>General purpose bit flag</span></td><td style='text-align:left;' ><span>通用位标记伪加密</span></td></tr><tr><td style='text-align:left;' ><span>10</span></td><td style='text-align:left;' ><span>2</span></td><td style='text-align:left;' ><span>Compression method</span></td><td style='text-align:left;' ><span>压缩方法</span></td></tr><tr><td style='text-align:left;' ><span>12</span></td><td style='text-align:left;' ><span>2</span></td><td style='text-align:left;' ><span>File last modification time</span></td><td style='text-align:left;' ><span>文件最后修改时间</span></td></tr><tr><td style='text-align:left;' ><span>14</span></td><td style='text-align:left;' ><span>2</span></td><td style='text-align:left;' ><span>File last modification date</span></td><td style='text-align:left;' ><span>文件最后修改日期</span></td></tr><tr><td style='text-align:left;' ><span>16</span></td><td style='text-align:left;' ><span>4</span></td><td style='text-align:left;' ><span>CRC-32</span></td><td style='text-align:left;' ><span>CRC-32 校验码</span></td></tr><tr><td style='text-align:left;' ><span>20</span></td><td style='text-align:left;' ><span>4</span></td><td style='text-align:left;' ><span>Compressed size</span></td><td style='text-align:left;' ><span>压缩后的大小</span></td></tr><tr><td style='text-align:left;' ><span>24</span></td><td style='text-align:left;' ><span>4</span></td><td style='text-align:left;' ><span>Uncompressed size</span></td><td style='text-align:left;' ><span>未压缩的大小</span></td></tr><tr><td style='text-align:left;' ><span>28</span></td><td style='text-align:left;' ><span>2</span></td><td style='text-align:left;' ><span>File name length (n)</span></td><td style='text-align:left;' ><span>文件名长度</span></td></tr><tr><td style='text-align:left;' ><span>30</span></td><td style='text-align:left;' ><span>2</span></td><td style='text-align:left;' ><span>Extra field length (m)</span></td><td style='text-align:left;' ><span>扩展域长度</span></td></tr><tr><td style='text-align:left;' ><span>32</span></td><td style='text-align:left;' ><span>2</span></td><td style='text-align:left;' ><span>File comment length (k)</span></td><td style='text-align:left;' ><span>文件注释长度</span></td></tr><tr><td style='text-align:left;' ><span>34</span></td><td style='text-align:left;' ><span>2</span></td><td style='text-align:left;' ><span>Disk number where file starts</span></td><td style='text-align:left;' ><span>文件开始位置的磁盘编号</span></td></tr><tr><td style='text-align:left;' ><span>36</span></td><td style='text-align:left;' ><span>2</span></td><td style='text-align:left;' ><span>Internal file attributes</span></td><td style='text-align:left;' ><span>内部文件属性</span></td></tr><tr><td style='text-align:left;' ><span>38</span></td><td style='text-align:left;' ><span>4</span></td><td style='text-align:left;' ><span>External file attributes</span></td><td style='text-align:left;' ><span>外部文件属性</span></td></tr><tr><td style='text-align:left;' ><span>42</span></td><td style='text-align:left;' ><span>4</span></td><td style='text-align:left;' ><span>relative offset of local header</span></td><td style='text-align:left;' ><span>本地文件头的相对位移</span></td></tr><tr><td style='text-align:left;' ><span>46</span></td><td style='text-align:left;' ><span>n</span></td><td style='text-align:left;' ><span>File name</span></td><td style='text-align:left;' ><span>目录文件名</span></td></tr><tr><td style='text-align:left;' ><span>46+n</span></td><td style='text-align:left;' ><span>m</span></td><td style='text-align:left;' ><span>Extra field</span></td><td style='text-align:left;' ><span>扩展域</span></td></tr><tr><td style='text-align:left;' ><span>46+n+m</span></td><td style='text-align:left;' ><span>k</span></td><td style='text-align:left;' ><span>File comment</span></td><td style='text-align:left;' ><span>文件注释内容</span></td></tr></tbody></table></figure></li></ul></li><li><p><code>End of central directory record(EOCD)</code><span> 目录结束标识</span></p><ul><li><p><span>目录结束标识存在于整个归档包的结尾，用于标记压缩的目录数据的结束。每个压缩文件必须有且只有一个 </span><code>EOCD</code><span> 记录。</span></p></li></ul></li></ul><p><span>更加详细参见 </span><a href='https://pkware.cachefly.net/webdocs/APPNOTE/APPNOTE-6.2.0.txt'><span>官方文档</span></a><span>。</span></p><h3 id='zip数据结构'><span>ZIP数据结构</span></h3><h4 id='压缩源文件数据区'><span>压缩源文件数据区</span></h4><figure class='table-figure'><table><thead><tr><th style='text-align:left;' ><span>数据</span></th><th style='text-align:left;' ><span>含义</span></th></tr></thead><tbody><tr><td style='text-align:left;' ><span>50 4B 03 04</span></td><td style='text-align:left;' ><span>这是头文件标记（0x04034b50）</span></td></tr><tr><td style='text-align:left;' ><span>14 00</span></td><td style='text-align:left;' ><span>解压文件所需 pkware 版本</span></td></tr><tr><td style='text-align:left;' ><span>00 00</span></td><td style='text-align:left;' ><span>全局方式位标记（有无加密）</span></td></tr><tr><td style='text-align:left;' ><span>08 00</span></td><td style='text-align:left;' ><span>压缩方式</span></td></tr><tr><td style='text-align:left;' ><span>5A 7E</span></td><td style='text-align:left;' ><span>最后修改文件时间</span></td></tr><tr><td style='text-align:left;' ><span>F7 46</span></td><td style='text-align:left;' ><span>最后修改文件日期</span></td></tr><tr><td style='text-align:left;' ><span>16 B5 80 14</span></td><td style='text-align:left;' ><span>CRC-32校验（1480B516）</span></td></tr><tr><td style='text-align:left;' ><span>19 00 00 00</span></td><td style='text-align:left;' ><span>压缩后尺寸（25）</span></td></tr><tr><td style='text-align:left;' ><span>17 00 00 00</span></td><td style='text-align:left;' ><span>未压缩尺寸（23）</span></td></tr><tr><td style='text-align:left;' ><span>07 00</span></td><td style='text-align:left;' ><span>文件名长度</span></td></tr><tr><td style='text-align:left;' ><span>00 00</span></td><td style='text-align:left;' ><span>扩展记录长度</span></td></tr></tbody></table></figure><p><img src="https://cdn.jsdelivr.net/gh/AMG4MATIC/PicGo/img/20210903151348.png" referrerpolicy="no-referrer" alt="img"></p><h4 id='核心目录区'><span>核心目录区</span></h4><figure class='table-figure'><table><thead><tr><th style='text-align:left;' ><span>数据</span></th><th style='text-align:left;' ><span>含义</span></th></tr></thead><tbody><tr><td style='text-align:left;' ><span>50 4B 01 02</span></td><td style='text-align:left;' ><span>目录中文件文件头标记(0x02014b50)</span></td></tr><tr><td style='text-align:left;' ><span>3F 00</span></td><td style='text-align:left;' ><span>压缩使用的 pkware 版本</span></td></tr><tr><td style='text-align:left;' ><span>14 00</span></td><td style='text-align:left;' ><span>解压文件所需 pkware 版本</span></td></tr><tr><td style='text-align:left;' ><span>00 00</span></td><td style='text-align:left;' ><span>全局方式位标记（有无加密，这个更改这里进行伪加密，改为09 00打开就会提示有密码了）</span></td></tr><tr><td style='text-align:left;' ><span>08 00</span></td><td style='text-align:left;' ><span>压缩方式</span></td></tr><tr><td style='text-align:left;' ><span>5A 7E</span></td><td style='text-align:left;' ><span>最后修改文件时间</span></td></tr><tr><td style='text-align:left;' ><span>F7 46</span></td><td style='text-align:left;' ><span>最后修改文件日期</span></td></tr><tr><td style='text-align:left;' ><span>16 B5 80 14</span></td><td style='text-align:left;' ><span>CRC-32校验（1480B516）</span></td></tr><tr><td style='text-align:left;' ><span>19 00 00 00</span></td><td style='text-align:left;' ><span>压缩后尺寸（25）</span></td></tr><tr><td style='text-align:left;' ><span>17 00 00 00</span></td><td style='text-align:left;' ><span>未压缩尺寸（23）</span></td></tr><tr><td style='text-align:left;' ><span>07 00</span></td><td style='text-align:left;' ><span>文件名长度</span></td></tr><tr><td style='text-align:left;' ><span>24 00</span></td><td style='text-align:left;' ><span>扩展字段长度</span></td></tr><tr><td style='text-align:left;' ><span>00 00</span></td><td style='text-align:left;' ><span>文件注释长度</span></td></tr><tr><td style='text-align:left;' ><span>00 00</span></td><td style='text-align:left;' ><span>磁盘开始号</span></td></tr><tr><td style='text-align:left;' ><span>00 00</span></td><td style='text-align:left;' ><span>内部文件属性</span></td></tr><tr><td style='text-align:left;' ><span>20 00 00 00</span></td><td style='text-align:left;' ><span>外部文件属性</span></td></tr><tr><td style='text-align:left;' ><span>00 00 00 00</span></td><td style='text-align:left;' ><span>局部头部偏移量</span></td></tr></tbody></table></figure><p>&nbsp;</p><p><img src="https://cdn.jsdelivr.net/gh/AMG4MATIC/PicGo/img/20210903151540.png" referrerpolicy="no-referrer" alt="img"></p><p>&nbsp;</p><h4 id='压缩源文件目录结束标志'><span>压缩源文件目录结束标志</span></h4><figure class='table-figure'><table><thead><tr><th style='text-align:left;' ><span>数据</span></th><th style='text-align:left;' ><span>含义</span></th></tr></thead><tbody><tr><td style='text-align:left;' ><span>50 4B 05 06</span></td><td style='text-align:left;' ><span>目录结束标记</span></td></tr><tr><td style='text-align:left;' ><span>00 00</span></td><td style='text-align:left;' ><span>当前磁盘编号</span></td></tr><tr><td style='text-align:left;' ><span>00 00</span></td><td style='text-align:left;' ><span>目录区开始磁盘编号</span></td></tr><tr><td style='text-align:left;' ><span>01 00</span></td><td style='text-align:left;' ><span>本磁盘上纪录总数</span></td></tr><tr><td style='text-align:left;' ><span>01 00</span></td><td style='text-align:left;' ><span>目录区中纪录总数</span></td></tr><tr><td style='text-align:left;' ><span>59 00 00 00</span></td><td style='text-align:left;' ><span>目录区尺寸大小</span></td></tr><tr><td style='text-align:left;' ><span>3E 00 00 00</span></td><td style='text-align:left;' ><span>目录区对第一张磁盘的偏移量</span></td></tr><tr><td style='text-align:left;' ><span>00 00</span></td><td style='text-align:left;' ><span>ZIP 文件注释长度</span></td></tr></tbody></table></figure><p>&nbsp;</p><p><img src="https://cdn.jsdelivr.net/gh/AMG4MATIC/PicGo/img/20210903163943.png" referrerpolicy="no-referrer" alt="img"></p><p>&nbsp;</p><h3 id='主要攻击'><span>主要攻击</span></h3><h4 id='爆破'><span>爆破</span></h4><p><span>这里主要介绍两款爆破使用的工具</span></p><ul><li><p><code>Windows</code><span>下的神器 </span><a href='http://www.downcc.com/soft/130539.html'><span>ARCHPR</span></a></p></li></ul><p>&nbsp;</p><p><img src="https://cdn.jsdelivr.net/gh/AMG4MATIC/PicGo/img/20210905194927.png" referrerpolicy="no-referrer" alt="ARCHPR"></p><p><strong><span>ARCHPR</span></strong></p><p>&nbsp;</p><ul><li><p><code>Linux</code><span> 下的命令行工具 </span><a href='https://github.com/hyc/fcrackzip'><span>fcrackzip</span></a></p></li></ul><h5 id='暴力破解'><span>暴力破解</span></h5><p><span>作为最普通的密码攻击手段，ARCHPR允许在范围选项卡中，选择暴力破解的字符集：</span></p><p><span>其中”所有特殊符号”为：</span></p><p>&nbsp;</p><p>&nbsp;</p><p><span>bash</span></p><pre class="md-fences md-end-block ty-contain-cm modeLoaded" spellcheck="false" lang="bash"><div class="CodeMirror cm-s-inner cm-s-null-scroll CodeMirror-wrap" lang="bash"><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 9.52344px; left: 8px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: none;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: none;"><div class="CodeMirror-measure"></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation"><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">!@<span class="cm-comment">#$%^&amp;*()_+-=&lt;&gt;,./?[]{}~:;`'|"\</span></span></pre></div></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom: 0px solid transparent; top: 23px;"></div><div class="CodeMirror-gutters" style="display: none; height: 23px;"></div></div></div></pre><p><span>此外，可以自定义字符集：通过勾选用户定义，然后点击右边的”自定义字符集”选项</span></p><p><span>如你所见，在给定的字符集中，只囊括了ASCII可打印字符，如果 .zip 的密码是中文的话，那就必须选择”自定义字符集”，并且勾选转换为OEM编码；否则密码会”Not Found”</span></p><ul><li><p><span>在长度选项卡中，设置密码长度：</span></p></li><li><p><span>在范围选项卡的右边，可以看到：开始于、结束于</span></p></li></ul><p><span>这里就得知道，ARCHPR在暴力破解密码的时候，是采用特定的顺序的：</span></p><ul><li><p><span>大小字母 A - Z</span></p></li><li><p><span>空格</span></p></li><li><p><span>小写字母 a - z</span></p></li><li><p><span>数字 0 - 9</span></p></li><li><p><span>特殊字符 !@#$ …</span>
+<span>也就是说，暴力破解密码的顺序大致为：</span></p></li></ul><p><span>bash</span></p><pre class="md-fences md-end-block ty-contain-cm modeLoaded" spellcheck="false" lang="bash"><div class="CodeMirror cm-s-inner cm-s-null-scroll CodeMirror-wrap" lang="bash"><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 9.26172px; left: 8px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: none;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: none;"><div class="CodeMirror-measure"><pre><span>xxxxxxxxxx</span></pre></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation"><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-string">"AAA"</span> <span class="cm-attribute">-</span>&gt; <span class="cm-string">"AAB"</span> <span class="cm-attribute">-</span>&gt; <span class="cm-string">"AAC"</span> <span class="cm-attribute">-</span>&gt; ... <span class="cm-attribute">-</span>&gt; <span class="cm-string">"AAZ"</span> <span class="cm-attribute">-</span>&gt; <span class="cm-string">"AA "</span> <span class="cm-attribute">-</span>&gt; <span class="cm-string">"AAa"</span> <span class="cm-attribute">-</span>&gt; <span class="cm-string">"AAb"</span> <span class="cm-attribute">-</span>&gt; ... <span class="cm-attribute">-</span>&gt; <span class="cm-string">"AAz"</span> <span class="cm-attribute">-</span>&gt; <span class="cm-string">"AA0"</span> <span class="cm-attribute">-</span>&gt; <span class="cm-string">"AA1"</span> <span class="cm-attribute">-</span>&gt; ... <span class="cm-attribute">-</span>&gt; <span class="cm-string">"AA9"</span> <span class="cm-attribute">-</span>&gt; <span class="cm-string">"AA!"</span> <span class="cm-attribute">-</span>&gt; <span class="cm-string">"AA@"</span></span></pre></div></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom: 0px solid transparent; top: 46px;"></div><div class="CodeMirror-gutters" style="display: none; height: 46px;"></div></div></div></pre><p><span>上图的”开始于”有2个作用：</span></p><p><span>当你知道密码长度为5，并且第一个字符为 k，你可以在”开始于”设置</span><code>kAAAA</code><span>，那么ARCHPR将跳过</span><code>AAAAA</code><span>到</span><code>kAAAA</code><span>的前一个的暴力破解，节省时间</span>
+<span>如果破解密码的时间太长，ARCHPR会每隔5分钟自动保存密码（在自动保存选项卡中可以选择），如果某次暴力破解被迫中断，那么可以通过查看最后一次保存的密码，并设置”开始于”，直接从上次爆破的地方继续开始爆破</span>
+<span>“结束于”的作用类似</span></p><h6 id='例题'><span>例题</span></h6><p><span>在这里，引出ARCHPR的第一个坑：</span></p><p><span>我们尝试用ARCHPR暴力破解出 的密码，结果却显示：</span></p><p><img src="https://cdn.jsdelivr.net/gh/AMG4MATIC/PicGo/img/20210906112305.png" referrerpolicy="no-referrer" alt="img"></p><p><span>出现这个报错是因为.zip 的压缩算法是有版本的，ARCHPR不支持较高压缩版本的 .zip，所以这个时候可以使用fcrackzip进行爆破</span></p><p>&nbsp;</p><p>&nbsp;</p><p><img src="https://cdn.jsdelivr.net/gh/AMG4MATIC/PicGo/img/20210906135631.png" referrerpolicy="no-referrer" alt="img"></p><p>&nbsp;</p><h5 id='掩码'><span>掩码</span></h5><p><span>掩码攻击属于局部暴力破解，如果你已经知道部分的密码，那么可以直接输入它，再用</span><code>?</code><span>来代替那些不知道的部分；随后ARCHPR就会爆破</span><code>?</code><span>处的字符</span></p><p><span>注意掩码攻击是固定长度的</span></p><p><span>比如我知道密码的长度为7，后4位是</span><code>love</code><span>，那么就可以在掩码处填入</span><code>???love</code></p><p><span>确定掩码后，爆破方式与暴力破解没什么不同</span></p><p><span>如果密码本身就可能包含</span><code>?</code><span>，那可以在高级选项卡中，更改默认的掩码符号</span><code>?</code></p><h6 id='例题-2'><span>例题</span></h6><p>&nbsp;</p><p><img src="https://cdn.jsdelivr.net/gh/AMG4MATIC/PicGo/img/20210906153540.png" referrerpolicy="no-referrer" alt="img"></p><p>&nbsp;</p><h5 id='字典攻击'><span>字典攻击</span></h5><p><span>字典相比较暴力破解更”智能”，因为字典中包含了大部分可能使用的密码，而不是毫无头绪的穷尽遍历</span></p><p><span>一份好的字典是必须的，字典囊括的密码数决定了字典攻击的效果</span></p><blockquote><p><span>比如Github上就有许多爆破字典：</span><a href='https://github.com/rootphantomer/Blasting_dictionary' target='_blank' class='url'>https://github.com/rootphantomer/Blasting_dictionary</a></p></blockquote><p><span>ARCHPR为字典攻击提供了3个选项：</span></p><ul><li><p><span>智能变化</span></p><p><span>“智能变化”是针对字典元素的：假如当字典攻击到 password 时，ARCHPR会自动将 password 进行变化：</span></p><p><span>PASSword、passWORD、全小写 password、全大写 PASSWORD、首字母大写 Password、首字母小写 pASSWORD、元音字母大写 pAsswOrd、元音字母小写 PaSSWoRD、间隔变化1 PaSsWoRd、间隔变化2 pAsSwOrD</span></p><p><span>对于字典中的每个元素，都会执行上面10种变化，增大破解几率，但破解时间会增大10倍</span></p></li><li><p><span>尝试所有可能的大/小写组合</span></p><p><span>以字典元素 password 为例，ARCHPR会依次尝试每个字母的大小写组合：</span></p><p><span>password -&gt; passworD -&gt; passwoRd -&gt; passwoRD -&gt; … -&gt; PASSWORD</span></p></li></ul><p><span>很显然，这种情况下破解时间会大幅增加</span></p><ul><li><p><span>转换为OEM编码</span></p><p><span>当字典元素不只包含拉丁字母(Latin Letters)时，这个选项才会生效</span></p></li></ul><h6 id='例题-3'><span>例题</span></h6><p>&nbsp;</p><p><img src="https://cdn.jsdelivr.net/gh/AMG4MATIC/PicGo/img/20210907101221.png" referrerpolicy="no-referrer" alt="img"></p><p>&nbsp;</p><h5 id='注释'><span>注释</span></h5><p><span>有些时候出题人会把密码直接放到注释里面，注意一下就好</span></p><h6 id='例题1'><span>例题1</span></h6><p>&nbsp;</p><p><img src="https://cdn.jsdelivr.net/gh/AMG4MATIC/PicGo/img/20210907102155.png" referrerpolicy="no-referrer" alt="img"></p><p><span>这里题目中就在注释里隐藏了摩斯电码</span></p><p>&nbsp;</p><h6 id='例题2'><span>例题2</span></h6><p><span>除了这种明文的注释，还有一种比较流氓的注释，会把注释进行反色或者利用tab和空格制造摩斯电码</span></p><p><img src="https://cdn.jsdelivr.net/gh/AMG4MATIC/PicGo/img/20210907104933.png" referrerpolicy="no-referrer" alt="img"></p><p>&nbsp;</p><p>&nbsp;</p><p><img src="https://cdn.jsdelivr.net/gh/AMG4MATIC/PicGo/img/20210907145728.png" referrerpolicy="no-referrer" alt="img"></p><p>&nbsp;</p><h4 id='crc32'><span>CRC32</span></h4><h5 id='原理'><span>原理</span></h5><p><code>CRC</code><span> 本身是「冗余校验码」的意思，</span><code>CRC32</code><span> 则表示会产生一个 </span><code>32 bit</code><span> ( </span><code>8</code><span> 位十六进制数)的校验值。由于 </span><code>CRC32</code><span> 产生校验值时源数据块的每一个 </span><code>bit</code><span> (位)都参与了计算，所以数据块中即使只有一位发生了变化，也会得到不同的 </span><code>CRC32</code><span> 值。</span></p><p><code>CRC32</code><span> 校验码出现在很多文件中比如 </span><code>png</code><span> 文件，同样 </span><code>zip</code><span> 中也有 </span><code>CRC32</code><span> 校验码。值得注意的是 </span><code>zip</code><span> 中的 </span><code>CRC32</code><span> 是未加密文件的校验值。</span></p><p><span>这也就导致了基于 </span><code>CRC32</code><span> 的攻击手法。</span></p><ul><li><p><span>文件内内容很少(一般比赛中大多为 </span><code>4</code><span> 字节左右)</span></p></li><li><p><span>加密的密码很长</span></p></li></ul><p><span>我们不去爆破压缩包的密码，而是直接去爆破源文件的内容(一般都是可见的字符串)，从而获取想要的信息。</span></p><p><span>比如我们新建一个 </span><code>flag.txt</code><span>，其中内容为 </span><code>123</code><span>，使用密码 </span><code>!QAZXSW@#EDCVFR$</code><span> 去加密。</span></p><p><span>!!! note</span>
+<span>​ 在爆破时我们所枚举的所有可能字符串的 </span><code>CRC32</code><span> 值是要与压缩源文件数据区中的 </span><code>CRC32</code><span> 值所对应</span></p><p>&nbsp;</p><p>&nbsp;</p><p><span>python</span></p><pre class="md-fences md-end-block ty-contain-cm modeLoaded" spellcheck="false" lang="python" style="break-inside: unset;"><div class="CodeMirror cm-s-inner cm-s-null-scroll CodeMirror-wrap" lang="python"><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 9.52344px; left: 8px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: none;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: none;"><div class="CodeMirror-measure"><span><span>​</span>x</span></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation" style=""><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-comment"># -*- coding: utf-8 -*-</span></span></pre></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="" cm-zwsp="">
+</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-keyword">import</span> <span class="cm-variable">binascii</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-keyword">import</span> <span class="cm-variable">base64</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-keyword">import</span> <span class="cm-variable">string</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-keyword">import</span> <span class="cm-variable">itertools</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-keyword">import</span> <span class="cm-variable">struct</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="" cm-zwsp="">
+</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-variable">alph</span> <span class="cm-operator">=</span> <span class="cm-string">'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/='</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="" cm-zwsp="">
+</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-variable">crcdict</span> <span class="cm-operator">=</span> {}</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-builtin">print</span> <span class="cm-string">"computing all possible CRCs..."</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-keyword">for</span> <span class="cm-variable">x</span> <span class="cm-keyword">in</span> <span class="cm-variable">itertools</span>.<span class="cm-property">product</span>(<span class="cm-builtin">list</span>(<span class="cm-variable">alph</span>), <span class="cm-variable">repeat</span><span class="cm-operator">=</span><span class="cm-number">4</span>):</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp;<span class="cm-variable">st</span> <span class="cm-operator">=</span> <span class="cm-string">''</span>.<span class="cm-property">join</span>(<span class="cm-variable">x</span>)</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp;<span class="cm-variable">testcrc</span> <span class="cm-operator">=</span> <span class="cm-variable">binascii</span>.<span class="cm-property">crc32</span>(<span class="cm-variable">st</span>)</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp;<span class="cm-variable">crcdict</span>[<span class="cm-variable">struct</span>.<span class="cm-property">pack</span>(<span class="cm-string">'&lt;i'</span>, <span class="cm-variable">testcrc</span>)] <span class="cm-operator">=</span> <span class="cm-variable">st</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-builtin">print</span> <span class="cm-string">"Done!"</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="" cm-zwsp="">
+</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-variable">f</span> <span class="cm-operator">=</span> <span class="cm-builtin">open</span>(<span class="cm-string">'flag.zip'</span>)</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-variable">data</span> <span class="cm-operator">=</span> <span class="cm-variable">f</span>.<span class="cm-property">read</span>()</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-variable">f</span>.<span class="cm-property">close</span>()</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-variable">crc</span> <span class="cm-operator">=</span> <span class="cm-string">''</span>.<span class="cm-property">join</span>(<span class="cm-variable">data</span>[<span class="cm-number">14</span>:<span class="cm-number">18</span>])</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-keyword">if</span> <span class="cm-variable">crc</span> <span class="cm-keyword">in</span> <span class="cm-variable">crcdict</span>:</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp;<span class="cm-builtin">print</span> <span class="cm-variable">crcdict</span>[<span class="cm-variable">crc</span>]</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-keyword">else</span>:</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp;<span class="cm-builtin">print</span> <span class="cm-string">"FAILED!"</span></span></pre></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom: 0px solid transparent; top: 599px;"></div><div class="CodeMirror-gutters" style="display: none; height: 599px;"></div></div></div></pre><h5 id='例题-4'><span>例题</span></h5><p><span>根据每个压缩包内的文件大小可以推断使用 </span><code>CRC32</code><span> 攻击手法，获得每个压缩包内的内容后连在一起 </span><code>Base64</code><span> 解码后是一个加密的压缩包，爆破获得 </span><code>flag</code><span>。</span></p><p><img src="https://cdn.jsdelivr.net/gh/AMG4MATIC/PicGo/img/20210905195800.png" referrerpolicy="no-referrer" alt="20210905195800"></p><p><strong><span>20210905195800</span></strong></p><p>&nbsp;</p><p>&nbsp;</p><p>&nbsp;</p><p><span>python</span></p><pre class="md-fences md-end-block ty-contain-cm modeLoaded" spellcheck="false" lang="python" style="break-inside: unset;"><div class="CodeMirror cm-s-inner cm-s-null-scroll CodeMirror-wrap" lang="python"><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 9.52344px; left: 8px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: none;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: none;"><div class="CodeMirror-measure"><pre><span>xxxxxxxxxx</span></pre></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation" style=""><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-comment">#coding:utf-8</span></span></pre></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-keyword">import</span> <span class="cm-variable">zipfile</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-keyword">import</span> <span class="cm-variable">string</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-keyword">import</span> <span class="cm-variable">binascii</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="" cm-zwsp="">
+</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-keyword">def</span> <span class="cm-def">CrackCrc</span>(<span class="cm-variable">crc</span>):</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp;<span class="cm-keyword">for</span> <span class="cm-variable">i</span> <span class="cm-keyword">in</span> <span class="cm-variable">dic</span>:</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp; &nbsp; &nbsp;<span class="cm-keyword">for</span> <span class="cm-variable">j</span> <span class="cm-keyword">in</span> <span class="cm-variable">dic</span>:</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;<span class="cm-keyword">for</span> <span class="cm-variable">p</span> <span class="cm-keyword">in</span> <span class="cm-variable">dic</span>:</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;<span class="cm-keyword">for</span> <span class="cm-variable">q</span> <span class="cm-keyword">in</span> <span class="cm-variable">dic</span>:</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;<span class="cm-variable">s</span> <span class="cm-operator">=</span> <span class="cm-variable">i</span> <span class="cm-operator">+</span> <span class="cm-variable">j</span> <span class="cm-operator">+</span> <span class="cm-variable">p</span> <span class="cm-operator">+</span> <span class="cm-variable">q</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;<span class="cm-keyword">if</span> <span class="cm-variable">crc</span> <span class="cm-operator">==</span> (<span class="cm-variable">binascii</span>.<span class="cm-property">crc32</span>(<span class="cm-variable">s</span>) <span class="cm-operator">&amp;</span> <span class="cm-number">0xffffffff</span>):</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;<span class="cm-comment">#print s</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;<span class="cm-variable">f</span>.<span class="cm-property">write</span>(<span class="cm-variable">s</span>)</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;<span class="cm-keyword">return</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="" cm-zwsp="">
+</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-keyword">def</span> <span class="cm-def">CrackZip</span>():</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp;<span class="cm-keyword">for</span> <span class="cm-variable">I</span> <span class="cm-keyword">in</span> <span class="cm-builtin">range</span>(<span class="cm-number">1</span>,<span class="cm-number">6</span>):</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp; &nbsp; &nbsp;<span class="cm-variable">file</span> <span class="cm-operator">=</span> <span class="cm-string">'flag'</span> <span class="cm-operator">+</span> <span class="cm-builtin">str</span>(<span class="cm-variable">I</span>)<span class="cm-operator">+</span> <span class="cm-string">'.zip'</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp; &nbsp; &nbsp;<span class="cm-variable">f</span> <span class="cm-operator">=</span> <span class="cm-variable">zipfile</span>.<span class="cm-property">ZipFile</span>(<span class="cm-variable">file</span>, <span class="cm-string">'r'</span>)</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp; &nbsp; &nbsp;<span class="cm-variable">GetCrc</span> <span class="cm-operator">=</span> <span class="cm-variable">f</span>.<span class="cm-property">getinfo</span>(<span class="cm-string">'flag'</span><span class="cm-operator">+</span><span class="cm-builtin">str</span>(<span class="cm-variable">I</span>)<span class="cm-operator">+</span><span class="cm-string">'.txt'</span>)</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp; &nbsp; &nbsp;<span class="cm-variable">crc</span> <span class="cm-operator">=</span> <span class="cm-variable">GetCrc</span>.<span class="cm-property">CRC</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp; &nbsp; &nbsp;<span class="cm-comment">#以上3行为获取压缩包CRC32值的步骤</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp; &nbsp; &nbsp;<span class="cm-builtin">print</span> <span class="cm-builtin">hex</span>(<span class="cm-variable">crc</span>)</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp; &nbsp; &nbsp;<span class="cm-variable">CrackCrc</span>(<span class="cm-variable">crc</span>)</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="" cm-zwsp="">
+</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-variable">dic</span> <span class="cm-operator">=</span> <span class="cm-variable">string</span>.<span class="cm-property">ascii_letters</span> <span class="cm-operator">+</span> <span class="cm-variable">string</span>.<span class="cm-property">digits</span> <span class="cm-operator">+</span> <span class="cm-string">'{}_+/='</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="" cm-zwsp="">
+</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-variable">f</span> <span class="cm-operator">=</span> <span class="cm-builtin">open</span>(<span class="cm-string">'out.txt'</span>, <span class="cm-string">'w'</span>)</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-variable">CrackZip</span>()</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-variable">f</span>.<span class="cm-property">close</span>()</span></pre></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom: 0px solid transparent; top: 714px;"></div><div class="CodeMirror-gutters" style="display: none; height: 714px;"></div></div></div></pre><p>&nbsp;</p><p><img src="https://cdn.jsdelivr.net/gh/AMG4MATIC/PicGo/img/20210905201011.png" referrerpolicy="no-referrer" alt="20210905201011"></p><p><strong><span>20210905201011</span></strong></p><p>&nbsp;</p><h4 id='明文攻击'><span>明文攻击</span></h4><h5 id='原理-2'><span>原理</span></h5><ul><li><p><span>.zip 传统加密算法本质上是</span><code>伪随机数流</code><span>和</span><code>明文</code><span>进行异或，产生这个伪随机流需要用到3个32 bits的key；</span><code>找到这3个key，就能解开加密的文件</code></p></li><li><p><span>压缩软件用这3个key加密压缩包中的所有文件，当我们得到已加密压缩包中的任意一个文件，如果我们用同样的压缩方法进行无密码的压缩，得到的无密码 .zip 和有密码的 .zip 进行比较，分析两个文件的不同点，就能得到3个key了</span></p></li><li><p><span>所谓明文是指我们通过某些方法得到的已经加密的 .zip 文件中的部分文件</span></p></li><li><p><span>用相同的压缩方法将该明文压缩成 .zip在拥有2个 .zip 文件后，由于新的 .zip 和原本的 .zip 用同样的压缩方法放置入了至少1个相同的文件，那么就能够根据新的 .zip 爆破出压缩密码</span></p></li><li><p><span>明文需大于12 bytes</span></p></li></ul><p><span>如果你已经知道加密文件的部分内容，比如在某个网站上发现了它的 </span><code>readme.txt</code><span> 文件，你就可以开始尝试破解了。</span></p><p><span>首先，将这个明文文件打包成 </span><code>zip</code><span> 包，比如将 </span><code>readme.txt</code><span> 打包成 </span><code>readme.zip</code><span> 。</span></p><p><span>打包完成后，需要确认二者采用的压缩算法相同。一个简单的判断方法是用 </span><code>WinRAR</code><span> 打开文件，同一个文件压缩后的体积是否相同。如果相同，基本可以说明你用的压缩算法是正确的。如果不同，就尝试另一种压缩算法。</span></p><h5 id='工具'><span>工具</span></h5><ul><li><p><span>Windows下的神器 </span><a href='http://www.downcc.com/soft/130539.html'><span>ARCHPR</span></a></p></li></ul><h5 id='例题-5'><span>例题</span></h5><blockquote><p><span>2015广州强网杯：爆破？</span></p><p><span>WP：</span><a href='https://www.cnblogs.com/ECJTUACM-873284962/p/9884416.html' target='_blank' class='url'>https://www.cnblogs.com/ECJTUACM-873284962/p/9884416.html</a></p></blockquote><p><span>首先我们拿到这样一道题，题目标题为</span><strong><span>爆破?</span></strong><span>，很明显这题肯定是要用到一个破解工具，很暴力的说。</span></p><p><strong><span>第一步、分析压缩包文件</span></strong></p><p><span>我们下载了这个压缩包以后，我们看到文件名是 *</span><strong><span>.zip</span></strong><span> 结尾，我们可以立即想到破解压缩包常用的几种方式，我们将其压缩包解压出来，发现里面有两个文件，分别为 </span><code>Desktop.zip</code><span> 和 </span><code>readme.txt</code><span> ，我们看看 </span><code>readme.txt</code><span> 里面写了什么？</span></p><p>&nbsp;</p><p><img src="https://cdn.jsdelivr.net/gh/AMG4MATIC/PicGo/img/20210906092945.png" referrerpolicy="no-referrer" alt="readme"></p><p><strong><span>readme</span></strong></p><p><span>打开以后竟然是</span><code>qianwanbuyaogeixuanshoukandao!!!</code><span> ，出题人不想让选手看到，这出题人还是有点意思。我们再看看那个 </span><code>Desktop.zip</code><span> ，我们可以看到里面有个 </span><code>readme.txt</code><span> 文件和 </span><code>answer</code><span> 文件夹， </span><code>answer</code><span> 文件夹下有 </span><code>key.txt</code><span> 文件， </span><code>flag</code><span> 应该就藏在这里了。</span></p><p>&nbsp;</p><p><strong><span>第二步、分析破解方式</span></strong></p><p><span>这题目拿到手上，我们首先发现解压出来的文件和 </span><code>Desktop.zip</code><span> 压缩包中都含有同样一个文件 </span><code>readme.txt</code><span> ，而且并没有给出其他相关信息，且文件大小大于 </span><code>12Byte</code><span> ，我们再对比压缩包中的 </span><code>readme.txt</code><span> 和原压缩包中的 </span><code>readme.txt</code><span> 的 </span><code>CRC32</code><span> 的值，我们发现两个值相同，这说明解压出的 </span><code>readme.txt</code><span> 是加密压缩包里的 </span><code>readme.txt</code><span> 的明文，于是我们可以大胆地猜测这极可能是个明文加密。</span></p><p>&nbsp;</p><p><img src="https://cdn.jsdelivr.net/gh/AMG4MATIC/PicGo/img/20210906104323.png" referrerpolicy="no-referrer" alt="20210906104323"></p><p><strong><span>20210906104323</span></strong></p><p>&nbsp;</p><p><strong><span>第三步、尝试明文攻击</span></strong></p><p><span>既然我们已经知道了它是明文攻击的话，我们将对其压缩包进行破解，由于解压出的readme.txt是加密压缩包里的 </span><code>readme.txt</code><span> 的明文，将 </span><code>readme.txt</code><span> 压缩成 </span><strong><span>.zip</span></strong><span> 文件，然后在软件中填入相应的路径即可开始进行明文攻击。</span></p><p><strong><span>坑点来了</span></strong>
+<span>在使用明文攻击的时候，经常会出现这种报错，那是题目不是用明文攻击吗？并不是的</span></p><p><img src="https://cdn.jsdelivr.net/gh/AMG4MATIC/PicGo/img/20210906110144.png" referrerpolicy="no-referrer" alt="20210906110144"></p><p><strong><span>20210906110144</span></strong></p><p>&nbsp;</p><p><span>构造明文压缩包时要选用与加密压缩包相同的压缩软件，如果他</span><code>WinRar</code><span>压的，你用</span><code>7z</code><span>构造出的压缩包来做明文压缩包，软件是会报错的</span></p><p><strong><span>再尝试</span></strong></p><p><span>我们已经发现了这个问题，我们去官网下载 </span><code>7zip</code><span> ：</span><a href='https://www.7-zip.org/' target='_blank' class='url'>https://www.7-zip.org/</a></p><p><span>然后我们对原压缩文件用 </span><code>7z</code><span> 进行解压缩，然后将 </span><code>readme.txt</code><span> 用7z进行压缩即可。然后我们就可以用 </span><code>ARCHPR</code><span> 进行明文攻击了。</span></p><p><strong><span>又一个坑点</span></strong></p><p><span>明文攻击</span></p><p>&nbsp;</p><p><img src="https://cdn.jsdelivr.net/gh/AMG4MATIC/PicGo/img/20210906102641.png" referrerpolicy="no-referrer" alt="20210906102641"></p><p><strong><span>20210906102641</span></strong></p><p>&nbsp;</p><p><span>这里我们看到爆破需要将近两个小时，如果你非常有耐心，爆破完成之后你会看到这个：</span></p><p>&nbsp;</p><p><img src="https://cdn.jsdelivr.net/gh/AMG4MATIC/PicGo/img/20210906110544.png" referrerpolicy="no-referrer" alt="20210906110544"></p><p><strong><span>20210906110544</span></strong></p><p>&nbsp;</p><p><span>口令未找到，到这里你可能会觉得明文攻击失败了，其实并没有，可以看到软件提示</span><code>加密密钥已成功恢复！</code></p><blockquote><p><span>关于zip的加密原理需要知道的是：.zip 的加密过程中会生成3个key(加密密钥)，如果我们能够得到key，那么哪怕没有密码，也能够通过明文和key复现出加密压缩包中的文件</span></p></blockquote><p><span>在使用明文攻击的时候不妨在结束阶段二后就停止攻击，打开保存下来的 .zip 文件，就能得到flag</span></p><p>&nbsp;</p><p><img src="https://cdn.jsdelivr.net/gh/AMG4MATIC/PicGo/img/20210906111208.png" referrerpolicy="no-referrer" alt="20210906111208"></p><p><strong><span>20210906111208</span></strong></p><p><span>我们将 </span><code>Desktop_decrypted.zip</code><span> 解压出来，查看 </span><code>answer</code><span> 目录下的 </span><code>key.txt</code><span> 即可。</span></p><p>&nbsp;</p><p><span>所以最终的flag为：</span><strong><code>flag{7ip_Fi13_S0m3tim3s_s0_3a5y@}</code></strong></p><h4 id='伪加密'><span>伪加密</span></h4><h5 id='原理-3'><span>原理</span></h5><p><span>在上文 </span><code>ZIP</code><span> 格式中的 </span><strong><span>核心目录区</span></strong><span> 中，我们强调了一个叫做通用位标记 </span><code>(General purpose bit flag)</code><span> 的 </span><code>2</code><span> 字节，不同比特位有着不同的含义。</span></p><p>&nbsp;</p><p>&nbsp;</p><p><span>bash</span></p><pre class="md-fences md-end-block ty-contain-cm modeLoaded" spellcheck="false" lang="bash" style="break-inside: unset;"><div class="CodeMirror cm-s-inner cm-s-null-scroll CodeMirror-wrap" lang="bash"><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 9.52344px; left: 8px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: none;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: none;"><div class="CodeMirror-measure"><pre><span>xxxxxxxxxx</span></pre></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation" style=""><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">Bit <span class="cm-number">0</span>: If <span class="cm-keyword">set</span>, indicates that the file is encrypted.</span></pre></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="" cm-zwsp="">
+</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">(For Method <span class="cm-number">6</span> <span class="cm-attribute">-</span> Imploding)</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">Bit <span class="cm-number">1</span>: If the compression method used was type <span class="cm-number">6</span>,</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp; Imploding, <span class="cm-keyword">then</span> this bit, <span class="cm-keyword">if</span> <span class="cm-keyword">set</span>, indicates</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp; an 8K sliding dictionary was used.  If <span class="cm-builtin">clear</span>,</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp; <span class="cm-keyword">then</span> a 4K sliding dictionary was used.</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">...</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">Bit <span class="cm-number">6</span>: Strong encryption.  If this bit is <span class="cm-keyword">set</span>, you should</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp; <span class="cm-keyword">set</span> the version needed to extract value to at least</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp; <span class="cm-number">50</span> and you must also <span class="cm-keyword">set</span> bit <span class="cm-number">0</span>.  If AES encryption</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp; is used, the version needed to extract value must</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp; be at least <span class="cm-number">51</span>.</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">...</span></pre></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom: 0px solid transparent; top: 323px;"></div><div class="CodeMirror-gutters" style="display: none; height: 323px;"></div></div></div></pre><p><span>修改伪加密的方法：</span></p><ul><li><p><code>16</code><span> 进制下修改通用位标记</span></p></li><li><p><code>binwalk -e</code><span> 无视伪加密</span></p></li><li><p><span>在 </span><code>Mac OS</code><span> 及部分 </span><code>Linux</code><span>(如 </span><code>Kali</code><span> )系统中，可以直接打开伪加密的 </span><code>ZIP</code><span> 压缩包</span></p></li><li><p><span>检测伪加密的小工具 </span><code>ZipCenOp.jar</code></p></li><li><p><span>有时候用 </span><code>WinRar</code><span> 的修复功能（此方法有时有奇效，不仅针对伪加密）</span></p></li></ul><blockquote><p><span>ZipCenOp.zip 对正常加密的 .zip 压缩包会直接修改所有加密位为偶数，虽然会让ZIP压缩软件显示”未加密”，但往往 .zip 文件也损坏了，得到”CRC校验错误”的结果</span></p></blockquote><p><span>所以如果拿到加密了的 .zip 文件，还是建议用十六进制编辑器打开，将加密位手动改回偶数；如果发现损坏了，则证明不是伪加密，再把加密位改回，尝试其它办法</span></p><p><span>可以比对数据区和目录区的加密位，伪加密往往只会修改目录区的加密位（因为这样就能起到效果），而正常的加密会同时修改两者的加密位</span></p><p><img src="https://cdn.jsdelivr.net/gh/AMG4MATIC/PicGo/img/20210907174025.png" referrerpolicy="no-referrer" alt="20210907174025"></p><p><strong><span>20210907174025</span></strong></p><p><span>如果出题人把两处的加密位都修改了，那只好一一尝试了</span></p><p>&nbsp;</p><h2 id='rar类'><span>Rar类</span></h2><h3 id='文件格式'><span>文件格式</span></h3><p><span>RAR 文件主要由标记块，压缩文件头块，文件头块，结尾块组成。</span></p><p><span>其每一块大致分为以下几个字段：</span></p><figure class='table-figure'><table><thead><tr><th style='text-align:left;' ><span>名称</span></th><th style='text-align:left;' ><span>大小</span></th><th style='text-align:left;' ><span>描述</span></th></tr></thead><tbody><tr><td style='text-align:left;' ><span>HEAD_CRC</span></td><td style='text-align:left;' ><span>2</span></td><td style='text-align:left;' ><span>全部块或块部分的CRC</span></td></tr><tr><td style='text-align:left;' ><span>HEAD_TYPE</span></td><td style='text-align:left;' ><span>1</span></td><td style='text-align:left;' ><span>块类型</span></td></tr><tr><td style='text-align:left;' ><span>HEAD_FLAGS</span></td><td style='text-align:left;' ><span>2</span></td><td style='text-align:left;' ><span>阻止标志</span></td></tr><tr><td style='text-align:left;' ><span>HEAD_SIZE</span></td><td style='text-align:left;' ><span>2</span></td><td style='text-align:left;' ><span>块大小</span></td></tr><tr><td style='text-align:left;' ><span>ADD_SIZE</span></td><td style='text-align:left;' ><span>4</span></td><td style='text-align:left;' ><span>可选字段 - 添加块大小</span></td></tr></tbody></table></figure><p><span>Rar压缩包的文件头为 </span><code>0x 52 61 72 21 1A 07 00</code><span>。</span></p><p><span>紧跟着文件头（0x526172211A0700）的是标记块（MARK_HEAD），其后还有文件头（File Header）。</span></p><figure class='table-figure'><table><thead><tr><th style='text-align:left;' ><span>名称</span></th><th style='text-align:left;' ><span>大小</span></th><th style='text-align:left;' ><span>描述</span></th></tr></thead><tbody><tr><td style='text-align:left;' ><span>HEAD_CRC</span></td><td style='text-align:left;' ><span>2</span></td><td style='text-align:left;' ><span>CRC of fields from HEAD_TYPE to FILEATTR and file name</span></td></tr><tr><td style='text-align:left;' ><span>HEAD_TYPE</span></td><td style='text-align:left;' ><span>1</span></td><td style='text-align:left;' ><span>Header Type: 0x74</span></td></tr><tr><td style='text-align:left;' ><span>HEAD_FLAGS</span></td><td style='text-align:left;' ><span>2</span></td><td style='text-align:left;' ><span>Bit Flags (Please see ‘Bit Flags for File in Archive’ table for all possibilities)（伪加密）</span></td></tr><tr><td style='text-align:left;' ><span>HEAD_SIZE</span></td><td style='text-align:left;' ><span>2</span></td><td style='text-align:left;' ><span>File header full size including file name and comments</span></td></tr><tr><td style='text-align:left;' ><span>PACK_SIZE</span></td><td style='text-align:left;' ><span>4</span></td><td style='text-align:left;' ><span>Compressed file size</span></td></tr><tr><td style='text-align:left;' ><span>UNP_SIZE</span></td><td style='text-align:left;' ><span>4</span></td><td style='text-align:left;' ><span>Uncompressed file size</span></td></tr><tr><td style='text-align:left;' ><span>HOST_OS</span></td><td style='text-align:left;' ><span>1</span></td><td style='text-align:left;' ><span>Operating system used for archiving (See the ‘Operating System Indicators’ table for the flags used)</span></td></tr><tr><td style='text-align:left;' ><span>FILE_CRC</span></td><td style='text-align:left;' ><span>4</span></td><td style='text-align:left;' ><span>File CRC</span></td></tr><tr><td style='text-align:left;' ><span>FTIME</span></td><td style='text-align:left;' ><span>4</span></td><td style='text-align:left;' ><span>Date and time in standard MS DOS format</span></td></tr><tr><td style='text-align:left;' ><span>UNP_VER</span></td><td style='text-align:left;' ><span>1</span></td><td style='text-align:left;' ><span>RAR version needed to extract file (Version number is encoded as 10 * Major version + minor version.)</span></td></tr><tr><td style='text-align:left;' ><span>METHOD</span></td><td style='text-align:left;' ><span>1</span></td><td style='text-align:left;' ><span>Packing method (Please see ‘Packing Method’ table for all possibilities</span></td></tr><tr><td style='text-align:left;' ><span>NAME_SIZE</span></td><td style='text-align:left;' ><span>2</span></td><td style='text-align:left;' ><span>File name size</span></td></tr><tr><td style='text-align:left;' ><span>ATTR</span></td><td style='text-align:left;' ><span>4</span></td><td style='text-align:left;' ><span>File attributes</span></td></tr><tr><td style='text-align:left;' ><span>HIGH_PACK_SIZ</span></td><td style='text-align:left;' ><span>4</span></td><td style='text-align:left;' ><span>High 4 bytes of 64-bit value of compressed file size. Optional value, presents only if bit 0x100 in HEAD_FLAGS is set.</span></td></tr><tr><td style='text-align:left;' ><span>HIGH_UNP_SIZE</span></td><td style='text-align:left;' ><span>4</span></td><td style='text-align:left;' ><span>High 4 bytes of 64-bit value of uncompressed file size. Optional value, presents only if bit 0x100 in HEAD_FLAGS is set.</span></td></tr><tr><td style='text-align:left;' ><span>FILE_NAME</span></td><td style='text-align:left;' ><span>NAME_SIZE bytes</span></td><td style='text-align:left;' ><span>File name - string of NAME_SIZE bytes size</span></td></tr><tr><td style='text-align:left;' ><span>SALT</span></td><td style='text-align:left;' ><span>8</span></td><td style='text-align:left;' ><span>present if (HEAD_FLAGS &amp; 0x400) != 0</span></td></tr><tr><td style='text-align:left;' ><span>EXT_TIME</span></td><td style='text-align:left;' ><span>variable size</span></td><td style='text-align:left;' ><span>present if (HEAD_FLAGS &amp; 0x1000) != 0</span></td></tr></tbody></table></figure><p><span>每个 RAR 文件的结尾快（Terminator）都是固定的。</span></p><figure class='table-figure'><table><thead><tr><th style='text-align:left;' ><span>Field Name</span></th><th style='text-align:left;' ><span>Size (bytes)</span></th><th style='text-align:left;' ><span>Possibilities</span></th></tr></thead><tbody><tr><td style='text-align:left;' ><span>HEAD_CRC</span></td><td style='text-align:left;' ><span>2</span></td><td style='text-align:left;' ><span>Always 0x3DC4</span></td></tr><tr><td style='text-align:left;' ><span>HEAD_TYPE</span></td><td style='text-align:left;' ><span>1</span></td><td style='text-align:left;' ><span>Header type: 0x7b</span></td></tr><tr><td style='text-align:left;' ><span>HEAD_FLAGS</span></td><td style='text-align:left;' ><span>2</span></td><td style='text-align:left;' ><span>Always 0x4000</span></td></tr><tr><td style='text-align:left;' ><span>HEAD_SIZE</span></td><td style='text-align:left;' ><span>2</span></td><td style='text-align:left;' ><span>Block size = 0x0007</span></td></tr></tbody></table></figure><p><span>更多详见 </span><a href='https://forensicswiki.xyz/wiki/index.php?title=RAR' target='_blank' class='url'>https://forensicswiki.xyz/wiki/index.php?title=RAR</a></p><h3 id='主要攻击-2'><span>主要攻击</span></h3><h4 id='伪加密-2'><span>伪加密</span></h4><p><span>RAR 文件的伪加密在文件头中的位标记字段上，用 010 Editor 可以很清楚的看见这一位，修改这一位可以造成伪加密。</span></p><p>&nbsp;</p><p><img src="https://cdn.jsdelivr.net/gh/AMG4MATIC/PicGo/img/6.png" referrerpolicy="no-referrer" alt="6"></p><p><strong><span>6</span></strong></p><p>&nbsp;</p><p><span>其余明文攻击等手法依旧同 ZIP 中介绍的一样。</span></p><h2 id='7z'><span>7z</span></h2><h3 id='7z文件头'><span>7z文件头</span></h3><p>&nbsp;</p><p>&nbsp;</p><p><span>bash</span></p><pre class="md-fences md-end-block ty-contain-cm modeLoaded" spellcheck="false" lang="bash"><div class="CodeMirror cm-s-inner cm-s-null-scroll CodeMirror-wrap" lang="bash"><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 9.52344px; left: 8px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: none;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: none;"><div class="CodeMirror-measure"><pre><span>xxxxxxxxxx</span></pre></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation"><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span class="cm-number">37</span> 7A BC AF <span class="cm-number">27</span> 1C</span></pre></div></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom: 0px solid transparent; top: 23px;"></div><div class="CodeMirror-gutters" style="display: none; height: 23px;"></div></div></div></pre><h4 id='参考文献'><span>参考文献</span></h4></div></div>
+</body>
+</html>

